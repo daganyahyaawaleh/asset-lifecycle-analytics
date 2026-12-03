@@ -78,7 +78,7 @@ The database consists of nine source tables, with a total of about 11,000 record
 
 The same model as seen in Power BI Desktop (Model view):
 
-![Power BI model view](images/model_view.png)
+![Power BI model view](images/model_view.PNG)
 
 **Modelling notes**
 
