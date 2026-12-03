@@ -1,0 +1,113 @@
+table Fact_AssetChange
+	lineageTag: a0b99f79-dbe8-5d9e-b313-4eeb0aa1711c
+
+	column change_id
+		dataType: string
+		isHidden
+		lineageTag: fca63b25-1a65-5a74-a8dd-3942e544df58
+		summarizeBy: none
+		sourceColumn: change_id
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: a286391a-a89f-5d2e-b930-206a29aa079b
+		summarizeBy: none
+		sourceColumn: asset_id
+		annotation SummarizationSetBy = Automatic
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: 74e13b74-d1b4-54a5-87c9-f8bb365551ad
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column change_type
+		dataType: string
+		lineageTag: 551e66cd-cb2b-5a0f-87c2-9b074730e1a3
+		summarizeBy: none
+		sourceColumn: change_type
+		annotation SummarizationSetBy = Automatic
+
+	column change_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 089ca268-8180-5ca3-9561-b593c3d17bc9
+		summarizeBy: none
+		sourceColumn: change_date
+		annotation SummarizationSetBy = Automatic
+
+	column origin_site
+		dataType: string
+		lineageTag: 7bbfa6f0-ac2d-588f-af4a-9a253b3755eb
+		summarizeBy: none
+		sourceColumn: origin_site
+		annotation SummarizationSetBy = Automatic
+
+	column destination_site
+		dataType: string
+		lineageTag: a5a12afc-d6a0-512d-8200-de8071182c72
+		summarizeBy: none
+		sourceColumn: destination_site
+		annotation SummarizationSetBy = Automatic
+
+	column asset_value_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c5c8318-beee-5e3d-b36c-164881cd228c
+		summarizeBy: none
+		sourceColumn: asset_value_usd
+		annotation SummarizationSetBy = Automatic
+
+	column approval_level_required
+		dataType: string
+		lineageTag: d24af104-c925-525b-9b99-2c16ba4dcc50
+		summarizeBy: none
+		sourceColumn: approval_level_required
+		annotation SummarizationSetBy = Automatic
+
+	column approved_by
+		dataType: string
+		lineageTag: 891ece45-0c06-5db5-b136-9de99d6c2f61
+		summarizeBy: none
+		sourceColumn: approved_by
+		annotation SummarizationSetBy = Automatic
+
+	column validation_status
+		dataType: string
+		lineageTag: c29c1cd0-185f-5a40-b5bd-b832f4456d10
+		summarizeBy: none
+		sourceColumn: validation_status
+		annotation SummarizationSetBy = Automatic
+
+	column approval_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a8b4254e-de20-5a93-a0ec-76fc3a795e7a
+		summarizeBy: none
+		sourceColumn: approval_date
+		annotation SummarizationSetBy = Automatic
+
+	column approval_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 225331f1-3046-5292-8e00-436284954145
+		summarizeBy: none
+		sourceColumn: approval_delay_days
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_AssetChange = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\asset_changes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"change_date", type date}, {"asset_value_usd", type number}, {"approval_date", type date}, {"approval_delay_days", Int64.Type}}, "en-US")
+					in
+					    Typed
+
+	annotation PBI_ResultType = Table

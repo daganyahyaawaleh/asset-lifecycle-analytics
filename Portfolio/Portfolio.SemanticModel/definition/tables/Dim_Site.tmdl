@@ -1,0 +1,90 @@
+table Dim_Site
+	lineageTag: 84d0b4c0-052a-5312-a1f2-e073aae477b9
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: effd1c02-41f2-514b-96d4-7dcc7cef9bd4
+		summarizeBy: none
+		sourceColumn: site_id
+		annotation SummarizationSetBy = Automatic
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: 761be9b0-e023-56b7-91bc-153c74866f5c
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 08711762-6b3f-569a-b447-09607ba95f0e
+		summarizeBy: none
+		sourceColumn: region
+		annotation SummarizationSetBy = Automatic
+
+	column site_type
+		dataType: string
+		lineageTag: 3deea7bf-d9eb-5a40-b7c5-1ba7edcaacd7
+		summarizeBy: none
+		sourceColumn: site_type
+		annotation SummarizationSetBy = Automatic
+
+	column criticality
+		dataType: string
+		lineageTag: fa89b4c8-d173-5c0e-bd8f-e1677ceeade8
+		summarizeBy: none
+		sourceColumn: criticality
+		annotation SummarizationSetBy = Automatic
+
+	column tenants
+		dataType: int64
+		formatString: 0
+		lineageTag: d57e9138-c857-5556-8ba9-3885b5c0df57
+		summarizeBy: none
+		sourceColumn: tenants
+		annotation SummarizationSetBy = Automatic
+
+	column load_kw
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f20e1000-7043-58a6-8280-a0b7894b49e3
+		summarizeBy: none
+		sourceColumn: load_kw
+		annotation SummarizationSetBy = Automatic
+
+	column grid
+		dataType: string
+		lineageTag: a4d6ed84-ff4f-5c53-802a-d13c9e2768d4
+		summarizeBy: none
+		sourceColumn: grid
+		annotation SummarizationSetBy = Automatic
+
+	column power_config
+		dataType: string
+		lineageTag: 0fd59410-cdfc-5e65-bee3-9e87a08a98a1
+		summarizeBy: none
+		sourceColumn: power_config
+		annotation SummarizationSetBy = Automatic
+
+	column site_commissioning_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e8b90010-7ca7-57ba-a7b4-53bda37e7aa5
+		summarizeBy: none
+		sourceColumn: site_commissioning_date
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Site = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\sites.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"tenants", Int64.Type}, {"load_kw", type number}, {"site_commissioning_date", type date}}, "en-US")
+					in
+					    Typed
+
+	annotation PBI_ResultType = Table

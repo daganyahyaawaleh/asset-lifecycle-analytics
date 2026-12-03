@@ -1,0 +1,88 @@
+relationship dd9fc039-5055-5d7b-911d-c157b1551e3c
+	fromColumn: Fact_AssetRegister.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship 6db02cb3-c0f9-58b4-93b0-2649d6a4990f
+	fromColumn: Fact_AssetRegister.site_id
+	toColumn: Dim_Site.site_id
+
+relationship 144b952f-8c09-551f-b5e8-41f39bcc88da
+	fromColumn: Fact_AssetRegister.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship af92731a-5b26-5fe4-bcfa-3b5836a6e948
+	fromColumn: Fact_BatteryTest.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship 3535874a-62cc-5a23-b047-bed98c4b2262
+	fromColumn: Fact_BatteryTest.site_id
+	toColumn: Dim_Site.site_id
+
+relationship 67cfe993-ce26-5c18-8f33-3b9e3abd5579
+	fromColumn: Fact_BatteryTest.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship 3dd612e7-146d-5e73-aafb-93628944a705
+	fromColumn: Fact_Failure.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship 9cb47d82-018a-58f4-bf09-90a3d4f92dba
+	fromColumn: Fact_Failure.site_id
+	toColumn: Dim_Site.site_id
+
+relationship f11c998c-845d-5055-b89e-e91b942d22bb
+	fromColumn: Fact_Failure.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship ca4d9c26-6369-5213-9292-a7fd6240dfb0
+	fromColumn: Fact_Intervention.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship 73ccc5fa-812a-51aa-a8f8-8cd56333e9aa
+	fromColumn: Fact_Intervention.site_id
+	toColumn: Dim_Site.site_id
+
+relationship f28b13d8-098e-584e-9ca8-b8973cf1b226
+	fromColumn: Fact_Intervention.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship 94e38ee3-f8eb-57b7-a31b-dacf61b4fab0
+	fromColumn: Fact_BatteryRisk.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship 50f6f1f6-3392-58da-b9e1-6c5ae52f912d
+	fromColumn: Fact_BatteryRisk.site_id
+	toColumn: Dim_Site.site_id
+
+relationship 92308a24-2caf-51e3-9dd9-0e54986a8660
+	fromColumn: Fact_BatteryRisk.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship 0cca56db-9edd-5b42-a567-55a6037a684c
+	fromColumn: Fact_AssetChange.asset_id
+	toColumn: Dim_Asset.asset_id
+
+relationship fdf1626e-7d1c-54d6-91dd-1e281243318b
+	fromColumn: Fact_AssetChange.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship 6e39f321-ed6b-5ab3-b2c4-d4422cb67b07
+	fromColumn: Fact_Capex.opco_id
+	toColumn: Dim_OpCo.opco_id
+
+relationship 5ccfb0ab-8035-5f35-92be-2e6bb2719a7d
+	fromColumn: Fact_Failure.start_day
+	toColumn: Dim_Date.Date
+
+relationship 00276ef7-f36b-560b-b24d-c31461a6a072
+	fromColumn: Fact_BatteryTest.test_date
+	toColumn: Dim_Date.Date
+
+relationship 8fac258c-0e52-5750-8d6e-fffdabe253ed
+	fromColumn: Fact_Intervention.date
+	toColumn: Dim_Date.Date
+
+relationship 4738fc11-ea77-577c-8e3d-db6fab461bb3
+	fromColumn: Fact_AssetChange.change_date
+	toColumn: Dim_Date.Date
+

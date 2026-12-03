@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Portfolio\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0566d52e-79d1-5997-8325-62aa2d9c7aa7
+	annotation PBI_ResultType = Text
+
+expression SnapshotDate = #date(2026, 11, 30) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 2fc14e2a-2e6e-518b-8152-96b1d510ab25
+	annotation PBI_ResultType = Date

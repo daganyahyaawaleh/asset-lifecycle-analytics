@@ -1,0 +1,47 @@
+table Fact_Capex
+	lineageTag: 54b77b21-66a0-5f1e-afc2-e72cbe8e070a
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: 4d581a38-dd21-569e-beaf-7a2425933825
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b818563-052f-593b-a424-8e3b5b38fbaa
+		summarizeBy: none
+		sourceColumn: year
+		annotation SummarizationSetBy = Automatic
+
+	column budget_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f8fa66c3-3bf3-5490-95aa-3ee174f03387
+		summarizeBy: none
+		sourceColumn: budget_usd
+		annotation SummarizationSetBy = Automatic
+
+	column spend_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9acf6715-85d6-50f3-9d9c-e87e8deaf05e
+		summarizeBy: none
+		sourceColumn: spend_usd
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Capex = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\capex_budget.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"budget_usd", type number}, {"spend_usd", type number}}, "en-US")
+					in
+					    Typed
+
+	annotation PBI_ResultType = Table

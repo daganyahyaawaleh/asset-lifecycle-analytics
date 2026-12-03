@@ -1,0 +1,135 @@
+table Fact_BatteryRisk
+	lineageTag: 0c0c0cb0-a8f3-5da0-b2fa-9c3c6e1dab3b
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: 4a75e31d-b7e0-5259-9249-79485bef8f14
+		summarizeBy: none
+		sourceColumn: asset_id
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: ed2b2684-583d-5d64-9500-b2479516c2ea
+		summarizeBy: none
+		sourceColumn: site_id
+		annotation SummarizationSetBy = Automatic
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: 4d7e9d7f-f2dc-5c30-8e9b-e0381299bae8
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column soh_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b5ca8d4-9387-5d12-823d-aa02e9b1d89f
+		summarizeBy: none
+		sourceColumn: soh_pct
+		annotation SummarizationSetBy = Automatic
+
+	column backup_h
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 147fdbb7-6b4b-5917-83bf-597a0238d394
+		summarizeBy: none
+		sourceColumn: backup_h
+		annotation SummarizationSetBy = Automatic
+
+	column age_years
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0391263d-6ad2-5f34-b3ef-0bf19e13d44d
+		summarizeBy: none
+		sourceColumn: age_years
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19a50d11-f7e6-54e7-ac24-c11f1787a4bf
+		summarizeBy: none
+		sourceColumn: risk_score
+		annotation SummarizationSetBy = Automatic
+
+	column replacement_cost_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fa0e6258-87e5-5013-bed4-2ddf3f74a078
+		summarizeBy: none
+		sourceColumn: replacement_cost_usd
+		annotation SummarizationSetBy = Automatic
+
+	column priority_flag
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a8b0ce53-7311-5489-b30c-8fa894ddca60
+		summarizeBy: none
+		sourceColumn: priority_flag
+		annotation SummarizationSetBy = Automatic
+
+	column risk_rank_key
+		dataType: double
+		formatString: #,0.00
+		isHidden
+		lineageTag: a45d79f7-9edf-5b00-bad5-cfe52f8632a5
+		summarizeBy: none
+		sourceColumn: risk_rank_key
+		annotation SummarizationSetBy = Automatic
+
+	column soh_band
+		dataType: string
+		lineageTag: dab8f449-1678-5b03-ba6c-4999992f02c1
+		summarizeBy: none
+		sourceColumn: soh_band
+		sortByColumn: soh_band_order
+		annotation SummarizationSetBy = Automatic
+
+	column soh_band_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: cdd95deb-45bf-5799-86fd-3edf9d470180
+		summarizeBy: none
+		sourceColumn: soh_band_order
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_BatteryRisk = m
+		mode: import
+		source =
+					let
+					A0 = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\assets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					A1 = Table.PromoteHeaders(A0, [PromoteAllScalars=true]),
+					A2 = Table.ReplaceValue(A1, "", null, Replacer.ReplaceValue, Table.ColumnNames(A1)),
+					A3 = Table.SelectColumns(A2, {"asset_id", "site_id", "opco_id", "category", "capacity", "commissioning_date", "design_life_years", "retirement_date"}),
+					A4 = Table.TransformColumnTypes(A3, {{"capacity", type number}, {"commissioning_date", type date}, {"design_life_years", Int64.Type}, {"retirement_date", type date}}, "en-US"),
+					Bat = Table.SelectRows(A4, each Text.EndsWith([category], "battery") and ([commissioning_date] = null or [commissioning_date] <= SnapshotDate) and ([retirement_date] = null or [retirement_date] > SnapshotDate)),
+					T0 = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\battery_tests.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					T1 = Table.PromoteHeaders(T0, [PromoteAllScalars=true]),
+					T2 = Table.TransformColumnTypes(Table.SelectColumns(T1, {"asset_id", "test_date", "soh_pct", "backup_time_h"}), {{"test_date", type date}, {"soh_pct", type number}, {"backup_time_h", type number}}, "en-US"),
+					T3 = Table.SelectRows(T2, each [test_date] >= Date.AddDays(Date.AddYears(SnapshotDate, -1), 1) and [test_date] <= SnapshotDate),
+					Lt = Table.Group(T3, {"asset_id"}, {{"soh_pct", each let t = _, d = List.Max(t[test_date]) in List.Average(Table.SelectRows(t, (r) => r[test_date] = d)[soh_pct]), type number}, {"backup_h", each let t = _, d = List.Max(t[test_date]) in List.Average(Table.SelectRows(t, (r) => r[test_date] = d)[backup_time_h]), type number}}),
+					J1 = Table.NestedJoin(Bat, {"asset_id"}, Lt, {"asset_id"}, "t", JoinKind.Inner),
+					E1 = Table.ExpandTableColumn(J1, "t", {"soh_pct", "backup_h"}),
+					S0 = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\sites.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					S1 = Table.SelectColumns(Table.PromoteHeaders(S0, [PromoteAllScalars=true]), {"site_id", "criticality"}),
+					J2 = Table.NestedJoin(E1, {"site_id"}, S1, {"site_id"}, "c", JoinKind.LeftOuter),
+					E2 = Table.ExpandTableColumn(J2, "c", {"criticality"}),
+					Age = Table.AddColumn(E2, "age_years", each if [commissioning_date] = null then 0 else Duration.Days(SnapshotDate - [commissioning_date]) / 365.25, type number),
+					Score = Table.AddColumn(Age, "risk_score", each Number.Round(List.Min({1, List.Max({0, (100 - [soh_pct]) / 40})}) * 40 + List.Min({1, List.Max({0, [age_years] / [design_life_years]})}) * 25 + (if [criticality] = "A" then 15 else if [criticality] = "B" then 7.5 else 0) + (if [backup_h] = null then 0 else List.Min({1, List.Max({0, (6 - [backup_h]) / 4})}) * 20), 1), type number),
+					Cost = Table.AddColumn(Score, "replacement_cost_usd", each Number.Round([capacity] * (if [category] = "Li-ion battery" then 32 else 14), 0), type number),
+					Flag = Table.AddColumn(Cost, "priority_flag", each if [risk_score] >= 60 then 1 else 0, Int64.Type),
+					Key = Table.AddColumn(Flag, "risk_rank_key", each [risk_score] + Number.FromText(Text.End([asset_id], 4)) / 1000000, type number),
+					Band = Table.AddColumn(Key, "soh_band", each if [soh_pct] < 60 then "< 60%" else if [soh_pct] < 70 then "60-70%" else if [soh_pct] < 80 then "70-80%" else if [soh_pct] < 90 then "80-90%" else "≥ 90%", type text),
+					BandO = Table.AddColumn(Band, "soh_band_order", each if [soh_pct] < 60 then 1 else if [soh_pct] < 70 then 2 else if [soh_pct] < 80 then 3 else if [soh_pct] < 90 then 4 else 5, Int64.Type),
+					Final = Table.SelectColumns(BandO, {"asset_id", "site_id", "opco_id", "soh_pct", "backup_h", "age_years", "risk_score", "replacement_cost_usd", "priority_flag", "risk_rank_key", "soh_band", "soh_band_order"})
+					in
+					    Final
+
+	annotation PBI_ResultType = Table

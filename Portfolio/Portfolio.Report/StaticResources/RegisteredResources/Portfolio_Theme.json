@@ -1,0 +1,139 @@
+{
+ "name": "Asset Lifecycle Teal v1",
+ "dataColors": [
+  "#0F766E",
+  "#E8590C",
+  "#F4B48A",
+  "#5FB3A8",
+  "#0A3D3A",
+  "#B83F00",
+  "#9CCFC7",
+  "#7C8A86"
+ ],
+ "background": "#FFFFFF",
+ "foreground": "#10201D",
+ "tableAccent": "#0F766E",
+ "good": "#0F766E",
+ "bad": "#B83F00",
+ "neutral": "#7C8A86",
+ "maximum": "#0F766E",
+ "center": "#DDF0EC",
+ "minimum": "#E8590C",
+ "textClasses": {
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 27,
+   "color": "#0A3D3A"
+  },
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 13,
+   "color": "#0A3D3A"
+  },
+  "header": {
+   "fontFace": "Segoe UI Semibold",
+   "fontSize": 9,
+   "color": "#0A3D3A"
+  },
+  "label": {
+   "fontFace": "Segoe UI",
+   "fontSize": 9,
+   "color": "#4B5B57"
+  }
+ },
+ "visualStyles": {
+  "*": {
+   "*": {
+    "background": [
+     {
+      "show": true,
+      "color": {
+       "solid": {
+        "color": "#FFFFFF"
+       }
+      },
+      "transparency": 100
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ],
+    "title": [
+     {
+      "show": false
+     }
+    ],
+    "subTitle": [
+     {
+      "show": false
+     }
+    ],
+    "dropShadow": [
+     {
+      "show": false
+     }
+    ],
+    "visualHeader": [
+     {
+      "show": false
+     }
+    ],
+    "categoryAxis": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#7C8A86"
+       }
+      },
+      "fontFamily": "Segoe UI",
+      "fontSize": 8,
+      "gridlineShow": false
+     }
+    ],
+    "valueAxis": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#7C8A86"
+       }
+      },
+      "fontFamily": "Segoe UI",
+      "fontSize": 8,
+      "gridlineColor": {
+       "solid": {
+        "color": "#E1E7E4"
+       }
+      }
+     }
+    ],
+    "legend": [
+     {
+      "labelColor": {
+       "solid": {
+        "color": "#4B5B57"
+       }
+      },
+      "fontFamily": "Segoe UI",
+      "fontSize": 8
+     }
+    ]
+   }
+  },
+  "slicer": {
+   "*": {
+    "background": [
+     {
+      "show": false
+     }
+    ],
+    "border": [
+     {
+      "show": false
+     }
+    ]
+   }
+  }
+ }
+}

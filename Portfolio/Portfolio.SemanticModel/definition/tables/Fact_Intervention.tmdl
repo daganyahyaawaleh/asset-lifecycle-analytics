@@ -1,0 +1,86 @@
+table Fact_Intervention
+	lineageTag: 0881e4e6-e8a0-57e9-ad27-c6ca79a79e92
+
+	column intervention_id
+		dataType: string
+		isHidden
+		lineageTag: 92eb3f32-b959-5123-8093-dfa463c5a3df
+		summarizeBy: none
+		sourceColumn: intervention_id
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: bd608549-9371-515c-bc10-fc402a580ea6
+		summarizeBy: none
+		sourceColumn: site_id
+		annotation SummarizationSetBy = Automatic
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: b4d789ac-ee02-5fd8-8e10-2501d02986b2
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: 8edc74e4-f61e-599a-a589-e3a8cd13db36
+		summarizeBy: none
+		sourceColumn: asset_id
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b6a2ab2a-4afb-55d4-a311-68da6bc76afa
+		summarizeBy: none
+		sourceColumn: date
+		annotation SummarizationSetBy = Automatic
+
+	column intervention_type
+		dataType: string
+		lineageTag: ee01e686-79e2-5d10-9b2d-e2be0f7aafeb
+		summarizeBy: none
+		sourceColumn: intervention_type
+		annotation SummarizationSetBy = Automatic
+
+	column cost_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b9a6b0e-e4be-5f7e-94c8-7f25f56a6799
+		summarizeBy: none
+		sourceColumn: cost_usd
+		annotation SummarizationSetBy = Automatic
+
+	column duration_h
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f2c82c73-cf4b-55c0-913b-470465747c35
+		summarizeBy: none
+		sourceColumn: duration_h
+		annotation SummarizationSetBy = Automatic
+
+	column failure_id
+		dataType: string
+		isHidden
+		lineageTag: c0dabd3a-3b8e-5d23-b17a-56665c057ca3
+		summarizeBy: none
+		sourceColumn: failure_id
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Intervention = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\interventions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"date", type date}, {"cost_usd", type number}, {"duration_h", type number}}, "en-US")
+					in
+					    Typed
+
+	annotation PBI_ResultType = Table

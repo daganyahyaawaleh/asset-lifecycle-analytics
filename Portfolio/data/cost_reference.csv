@@ -1,0 +1,9 @@
+category,unit_cost,design_life_years
+VRLA battery,14 USD per Ah,8
+Li-ion battery,32 USD per Ah,12
+Rectifier,3200,12
+Generator,9500,15
+UPS,1800,10
+Shelter,6000,25
+Solar PV array,700 USD per kWp,25
+Solar controller,1500,10

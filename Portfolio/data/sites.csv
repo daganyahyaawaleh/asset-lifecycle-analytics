@@ -1,0 +1,601 @@
+site_id,opco_id,region,site_type,criticality,tenants,load_kw,grid,power_config,site_commissioning_date
+A-S001,A,Region 6,Tower,C,1,1.24,Unstable,Grid + generator,2017-09-01
+A-S002,A,Region 6,Tower,B,4,0.98,Stable,Grid only,2018-06-01
+A-S003,A,Region 5,Ground shelter,C,2,1.9,Unstable,Solar hybrid,2018-03-01
+A-S004,A,Region 5,Tower,A,3,1.83,Stable,Grid only,2013-08-01
+A-S005,A,Region 3,Tower,B,1,1.7,Stable,Grid only,2017-07-01
+A-S006,A,Region 6,Rooftop,A,4,1.85,Unstable,Solar hybrid,2017-04-01
+A-S007,A,Region 6,Rooftop,B,1,3.36,Stable,Solar hybrid,2018-08-01
+A-S008,A,Region 2,Rooftop,B,2,1.3,Unstable,Grid + generator,2018-04-01
+A-S009,A,Region 6,Tower,C,1,0.9,Stable,Grid only,2015-02-01
+A-S010,A,Region 4,Tower,C,2,1.85,Stable,Grid only,2016-08-01
+A-S011,A,Region 5,Tower,C,3,5.33,Stable,Grid only,2023-05-01
+A-S012,A,Region 2,Rooftop,C,2,2.58,Stable,Grid only,2019-08-01
+A-S013,A,Region 4,Tower,C,3,2.25,Stable,Grid only,2020-03-01
+A-S014,A,Region 5,Ground shelter,B,4,2.65,Stable,Grid only,2018-01-01
+A-S015,A,Region 3,Ground shelter,B,1,2.88,Stable,Grid only,2014-01-01
+A-S016,A,Region 5,Tower,B,2,3.45,Stable,Grid only,2014-12-01
+A-S017,A,Region 4,Rooftop,C,3,1.39,Stable,Solar hybrid,2015-05-01
+A-S018,A,Region 5,Rooftop,B,2,1.64,Stable,Grid only,2014-06-01
+A-S019,A,Region 4,Tower,A,3,1.46,Stable,Grid only,2015-04-01
+A-S020,A,Region 1,Rooftop,B,1,1.69,Stable,Grid only,2017-06-01
+A-S021,A,Region 5,Tower,C,2,1.43,Unstable,Solar hybrid,2020-03-01
+A-S022,A,Region 4,Tower,C,1,2.06,Unstable,Grid + generator,2016-07-01
+A-S023,A,Region 1,Tower,C,2,3.04,Stable,Grid only,2018-06-01
+A-S024,A,Region 5,Ground shelter,C,2,1.95,Stable,Grid only,2020-09-01
+A-S025,A,Region 4,Rooftop,C,1,1.32,Stable,Grid only,2019-08-01
+A-S026,A,Region 5,Tower,C,1,2.55,Unstable,Solar hybrid,2019-09-01
+A-S027,A,Region 2,Rooftop,C,1,1.78,Stable,Grid only,2012-12-01
+A-S028,A,Region 3,Tower,C,2,1.89,Stable,Grid only,2020-03-01
+A-S029,A,Region 5,Tower,C,2,2.2,Stable,Grid only,2019-12-01
+A-S030,A,Region 1,Tower,B,4,2.59,Stable,Grid only,2021-01-01
+A-S031,A,Region 5,Ground shelter,C,2,0.98,Stable,Grid only,2016-11-01
+A-S032,A,Region 2,Tower,A,4,3.51,Stable,Grid only,2019-02-01
+A-S033,A,Region 6,Ground shelter,C,1,1.77,Stable,Grid only,2018-03-01
+A-S034,A,Region 1,Tower,B,2,1.85,Stable,Grid only,2022-08-01
+A-S035,A,Region 2,Tower,A,3,0.9,Stable,Grid only,2013-10-01
+A-S036,A,Region 5,Tower,B,1,2.51,Stable,Grid only,2017-02-01
+A-S037,A,Region 2,Ground shelter,C,2,1.74,Stable,Grid only,2012-03-01
+A-S038,A,Region 1,Tower,B,2,2.71,Unstable,Solar hybrid,2022-05-01
+A-S039,A,Region 3,Tower,B,3,2.46,Stable,Grid only,2016-08-01
+A-S040,A,Region 6,Tower,B,2,1.39,Stable,Grid only,2012-04-01
+A-S041,A,Region 6,Tower,A,2,1.83,Stable,Grid only,2018-04-01
+A-S042,A,Region 4,Ground shelter,C,2,1.49,Stable,Grid only,2014-06-01
+A-S043,A,Region 1,Tower,B,2,2.56,Stable,Grid only,2022-05-01
+A-S044,A,Region 2,Tower,C,2,1.63,Unstable,Grid + generator,2020-01-01
+A-S045,A,Region 2,Tower,C,2,1.76,Stable,Grid only,2015-01-01
+A-S046,A,Region 1,Ground shelter,C,2,1.63,Stable,Grid only,2012-04-01
+A-S047,A,Region 1,Rooftop,B,2,1.46,Stable,Grid only,2014-03-01
+A-S048,A,Region 3,Rooftop,B,1,3.4,Unstable,Solar hybrid,2016-02-01
+A-S049,A,Region 3,Tower,B,3,2.03,Stable,Grid only,2023-09-01
+A-S050,A,Region 4,Tower,B,1,2.23,Stable,Grid only,2020-09-01
+A-S051,A,Region 1,Rooftop,B,1,4.56,Stable,Solar hybrid,2018-09-01
+A-S052,A,Region 6,Tower,B,2,0.9,Stable,Grid only,2019-12-01
+A-S053,A,Region 4,Ground shelter,A,4,2.25,Stable,Grid only,2012-11-01
+A-S054,A,Region 2,Tower,C,1,1.05,Stable,Grid only,2015-02-01
+A-S055,A,Region 6,Tower,C,3,2.14,Unstable,Grid + generator,2017-04-01
+A-S056,A,Region 6,Tower,B,3,1.06,Stable,Grid only,2016-09-01
+A-S057,A,Region 1,Ground shelter,C,1,1.18,Unstable,Solar hybrid,2015-02-01
+A-S058,A,Region 3,Tower,C,2,1.94,Stable,Grid only,2018-12-01
+A-S059,A,Region 6,Rooftop,C,2,1.65,Stable,Grid only,2016-10-01
+A-S060,A,Region 6,Rooftop,B,2,1.45,Stable,Grid only,2017-08-01
+A-S061,A,Region 3,Tower,C,2,1.85,Stable,Grid only,2015-07-01
+A-S062,A,Region 1,Rooftop,C,2,2.76,Stable,Grid only,2023-10-01
+A-S063,A,Region 4,Rooftop,B,3,2.03,Unstable,Solar hybrid,2017-09-01
+A-S064,A,Region 5,Ground shelter,C,2,1.6,Stable,Grid only,2016-11-01
+A-S065,A,Region 6,Rooftop,B,3,2.35,Stable,Grid only,2016-12-01
+A-S066,A,Region 3,Tower,B,2,1.22,Stable,Grid only,2018-06-01
+A-S067,A,Region 3,Ground shelter,C,2,1.3,Stable,Solar hybrid,2018-02-01
+A-S068,A,Region 2,Tower,C,1,2.18,Stable,Grid only,2017-12-01
+A-S069,A,Region 1,Tower,B,2,3.28,Unstable,Grid + generator,2017-03-01
+A-S070,A,Region 3,Rooftop,B,1,1.11,Unstable,Grid + generator,2014-05-01
+A-S071,A,Region 3,Rooftop,C,2,1.74,Stable,Grid only,2015-10-01
+A-S072,A,Region 3,Ground shelter,C,1,0.91,Stable,Grid only,2022-10-01
+A-S073,A,Region 2,Tower,C,2,1.75,Stable,Grid only,2016-03-01
+A-S074,A,Region 3,Tower,C,1,2.02,Stable,Grid only,2016-06-01
+A-S075,A,Region 5,Rooftop,C,2,2.68,Stable,Grid only,2021-07-01
+A-S076,A,Region 4,Rooftop,C,2,1.21,Stable,Grid only,2018-04-01
+A-S077,A,Region 6,Ground shelter,C,3,2.26,Stable,Grid only,2016-10-01
+A-S078,A,Region 6,Tower,B,3,1.79,Stable,Grid only,2019-08-01
+A-S079,A,Region 3,Rooftop,B,2,1.41,Unstable,Solar hybrid,2016-11-01
+A-S080,A,Region 2,Tower,B,2,1.92,Stable,Grid only,2014-10-01
+A-S081,A,Region 5,Ground shelter,C,2,1.39,Unstable,Grid + generator,2012-04-01
+A-S082,A,Region 6,Tower,C,1,0.99,Stable,Grid only,2016-06-01
+A-S083,A,Region 6,Rooftop,C,1,2.39,Stable,Grid only,2012-07-01
+A-S084,A,Region 3,Tower,B,2,3.6,Stable,Grid only,2022-12-01
+A-S085,A,Region 5,Tower,B,2,0.98,Unstable,Grid + generator,2012-10-01
+A-S086,A,Region 4,Tower,B,3,2.4,Unstable,Solar hybrid,2017-10-01
+A-S087,A,Region 1,Rooftop,C,1,2.18,Stable,Grid only,2017-12-01
+A-S088,A,Region 4,Rooftop,B,3,2.49,Stable,Grid only,2021-08-01
+A-S089,A,Region 5,Ground shelter,C,2,1.63,Off-grid,Solar off-grid,2016-01-01
+A-S090,A,Region 6,Rooftop,C,2,1.58,Stable,Grid only,2012-10-01
+A-S091,A,Region 4,Rooftop,C,2,1.12,Stable,Grid only,2018-11-01
+A-S092,A,Region 6,Rooftop,C,2,1.36,Stable,Grid only,2023-07-01
+A-S093,A,Region 5,Tower,A,2,2.02,Stable,Grid only,2020-02-01
+A-S094,A,Region 2,Tower,B,3,1.35,Stable,Grid only,2018-07-01
+A-S095,A,Region 3,Rooftop,C,1,1.55,Stable,Grid only,2016-05-01
+A-S096,A,Region 5,Rooftop,C,1,2.48,Stable,Grid only,2014-12-01
+A-S097,A,Region 6,Tower,C,2,1.52,Stable,Grid only,2020-10-01
+A-S098,A,Region 2,Rooftop,B,2,3.06,Stable,Grid only,2017-04-01
+A-S099,A,Region 5,Tower,C,1,3.14,Stable,Solar hybrid,2015-12-01
+A-S100,A,Region 2,Tower,B,3,2.97,Stable,Grid only,2015-05-01
+A-S101,A,Region 2,Rooftop,C,2,2.0,Stable,Grid only,2021-08-01
+A-S102,A,Region 6,Rooftop,C,1,2.26,Stable,Grid only,2021-09-01
+A-S103,A,Region 1,Tower,B,1,1.55,Unstable,Grid + generator,2021-04-01
+A-S104,A,Region 1,Tower,A,4,3.17,Stable,Grid only,2017-06-01
+A-S105,A,Region 5,Tower,C,2,1.18,Stable,Grid only,2020-02-01
+A-S106,A,Region 4,Tower,C,2,1.58,Stable,Grid only,2020-10-01
+A-S107,A,Region 2,Tower,C,2,1.43,Stable,Grid only,2013-08-01
+A-S108,A,Region 3,Ground shelter,B,4,2.49,Stable,Grid only,2022-01-01
+A-S109,A,Region 4,Rooftop,C,1,1.68,Stable,Grid only,2014-03-01
+A-S110,A,Region 3,Rooftop,A,2,2.95,Stable,Solar hybrid,2020-12-01
+A-S111,A,Region 4,Ground shelter,C,2,2.32,Stable,Grid only,2017-03-01
+A-S112,A,Region 4,Rooftop,C,1,2.31,Stable,Grid only,2013-06-01
+A-S113,A,Region 1,Rooftop,A,4,3.32,Stable,Grid only,2012-09-01
+A-S114,A,Region 2,Tower,B,1,1.06,Unstable,Grid + generator,2019-01-01
+A-S115,A,Region 6,Tower,C,3,1.93,Unstable,Solar hybrid,2018-11-01
+A-S116,A,Region 2,Tower,C,1,2.28,Stable,Grid only,2017-01-01
+A-S117,A,Region 1,Tower,C,2,1.98,Unstable,Grid + generator,2023-04-01
+A-S118,A,Region 1,Tower,C,2,2.6,Stable,Grid only,2020-02-01
+A-S119,A,Region 1,Tower,B,4,2.3,Stable,Grid only,2017-04-01
+A-S120,A,Region 4,Ground shelter,B,1,3.3,Stable,Grid only,2016-11-01
+A-S121,A,Region 6,Tower,C,2,1.65,Stable,Grid only,2016-11-01
+A-S122,A,Region 6,Tower,B,2,1.4,Stable,Grid only,2020-11-01
+A-S123,A,Region 4,Tower,B,4,1.67,Stable,Grid only,2022-01-01
+A-S124,A,Region 3,Ground shelter,C,1,2.16,Stable,Grid only,2017-04-01
+A-S125,A,Region 1,Tower,C,2,1.61,Off-grid,Solar off-grid,2023-03-01
+A-S126,A,Region 3,Ground shelter,C,2,1.68,Stable,Grid only,2016-09-01
+A-S127,A,Region 2,Ground shelter,C,1,1.56,Stable,Grid only,2020-03-01
+A-S128,A,Region 2,Rooftop,C,1,2.13,Stable,Solar hybrid,2023-05-01
+A-S129,A,Region 3,Tower,A,3,2.57,Stable,Grid only,2015-09-01
+A-S130,A,Region 3,Ground shelter,C,2,1.3,Stable,Grid only,2018-08-01
+A-S131,A,Region 5,Tower,C,2,1.46,Stable,Grid only,2018-12-01
+A-S132,A,Region 4,Rooftop,A,4,1.86,Stable,Grid only,2016-04-01
+A-S133,A,Region 1,Tower,A,2,2.0,Unstable,Grid + generator,2019-03-01
+A-S134,A,Region 3,Tower,B,2,2.03,Stable,Grid only,2016-03-01
+A-S135,A,Region 1,Tower,C,2,1.6,Stable,Grid only,2021-06-01
+A-S136,A,Region 3,Rooftop,B,3,2.22,Unstable,Grid + generator,2019-04-01
+A-S137,A,Region 2,Rooftop,B,1,1.77,Stable,Grid only,2020-08-01
+A-S138,A,Region 6,Tower,C,1,1.26,Stable,Grid only,2023-06-01
+A-S139,A,Region 6,Rooftop,B,4,1.56,Stable,Grid only,2014-06-01
+A-S140,A,Region 6,Ground shelter,C,1,2.72,Stable,Grid only,2021-10-01
+B-S001,B,Region 2,Tower,C,1,3.3,Stable,Grid only,2017-11-01
+B-S002,B,Region 5,Tower,B,2,2.46,Stable,Grid only,2017-01-01
+B-S003,B,Region 6,Tower,C,2,4.34,Unstable,Grid + generator,2016-03-01
+B-S004,B,Region 4,Tower,B,3,1.31,Stable,Grid only,2014-04-01
+B-S005,B,Region 3,Rooftop,C,1,3.21,Stable,Grid only,2020-05-01
+B-S006,B,Region 6,Tower,C,1,1.54,Off-grid,Solar off-grid,2015-05-01
+B-S007,B,Region 3,Tower,B,2,1.74,Unstable,Solar hybrid,2015-12-01
+B-S008,B,Region 6,Tower,C,2,1.73,Unstable,Grid + generator,2019-06-01
+B-S009,B,Region 5,Tower,A,2,1.67,Unstable,Grid + generator,2018-12-01
+B-S010,B,Region 1,Rooftop,B,3,2.24,Off-grid,Solar off-grid,2017-06-01
+B-S011,B,Region 3,Ground shelter,C,2,1.84,Unstable,Solar hybrid,2013-03-01
+B-S012,B,Region 1,Tower,C,2,2.5,Stable,Grid only,2015-06-01
+B-S013,B,Region 3,Tower,C,1,1.03,Unstable,Grid + generator,2015-03-01
+B-S014,B,Region 6,Tower,A,4,1.99,Unstable,Solar hybrid,2016-05-01
+B-S015,B,Region 4,Ground shelter,B,3,1.78,Stable,Grid only,2019-08-01
+B-S016,B,Region 5,Ground shelter,A,4,1.65,Stable,Grid only,2018-01-01
+B-S017,B,Region 5,Tower,A,4,2.82,Stable,Grid only,2014-08-01
+B-S018,B,Region 2,Tower,A,4,1.11,Unstable,Grid + generator,2015-03-01
+B-S019,B,Region 2,Ground shelter,C,1,1.86,Unstable,Grid + generator,2017-01-01
+B-S020,B,Region 6,Tower,C,2,2.27,Unstable,Grid + generator,2017-10-01
+B-S021,B,Region 1,Rooftop,C,2,4.45,Stable,Grid only,2017-11-01
+B-S022,B,Region 4,Rooftop,C,1,1.95,Unstable,Grid + generator,2022-11-01
+B-S023,B,Region 3,Rooftop,C,1,1.06,Stable,Grid only,2015-07-01
+B-S024,B,Region 4,Tower,A,3,2.07,Stable,Grid only,2016-11-01
+B-S025,B,Region 6,Tower,A,4,1.72,Stable,Grid only,2021-03-01
+B-S026,B,Region 4,Tower,C,3,0.94,Stable,Grid only,2013-02-01
+B-S027,B,Region 4,Tower,B,1,0.9,Stable,Grid only,2017-01-01
+B-S028,B,Region 3,Tower,A,3,2.2,Off-grid,Solar off-grid,2019-10-01
+B-S029,B,Region 1,Tower,A,3,1.56,Unstable,Grid + generator,2018-07-01
+B-S030,B,Region 1,Tower,C,2,1.11,Stable,Grid only,2016-10-01
+B-S031,B,Region 4,Tower,B,1,1.74,Unstable,Grid + generator,2017-11-01
+B-S032,B,Region 4,Rooftop,B,2,1.18,Unstable,Grid + generator,2019-02-01
+B-S033,B,Region 4,Ground shelter,B,2,1.08,Stable,Grid only,2017-07-01
+B-S034,B,Region 3,Tower,B,2,1.71,Off-grid,Solar off-grid,2018-03-01
+B-S035,B,Region 4,Tower,C,2,2.8,Stable,Grid only,2014-09-01
+B-S036,B,Region 1,Ground shelter,C,2,2.45,Stable,Grid only,2016-04-01
+B-S037,B,Region 2,Tower,C,1,2.67,Unstable,Grid + generator,2022-06-01
+B-S038,B,Region 2,Tower,B,3,1.3,Unstable,Solar hybrid,2012-12-01
+B-S039,B,Region 1,Ground shelter,B,2,1.68,Unstable,Solar hybrid,2014-02-01
+B-S040,B,Region 5,Tower,C,1,1.5,Stable,Grid only,2016-07-01
+B-S041,B,Region 5,Tower,A,2,1.85,Stable,Grid only,2017-12-01
+B-S042,B,Region 1,Tower,B,1,1.67,Stable,Grid only,2017-04-01
+B-S043,B,Region 5,Ground shelter,B,4,1.13,Unstable,Solar hybrid,2020-08-01
+B-S044,B,Region 2,Ground shelter,C,2,1.3,Stable,Grid only,2013-09-01
+B-S045,B,Region 5,Tower,C,2,2.15,Stable,Grid only,2019-04-01
+B-S046,B,Region 2,Rooftop,B,3,1.52,Stable,Grid only,2023-09-01
+B-S047,B,Region 3,Tower,B,1,2.35,Stable,Grid only,2018-04-01
+B-S048,B,Region 5,Ground shelter,A,4,1.15,Stable,Grid only,2012-01-01
+B-S049,B,Region 5,Ground shelter,C,1,2.36,Unstable,Grid + generator,2020-03-01
+B-S050,B,Region 5,Tower,C,2,2.17,Unstable,Grid + generator,2014-04-01
+B-S051,B,Region 1,Ground shelter,C,1,2.32,Unstable,Solar hybrid,2017-07-01
+B-S052,B,Region 3,Ground shelter,B,1,2.23,Stable,Grid only,2019-06-01
+B-S053,B,Region 3,Tower,B,2,3.39,Unstable,Grid + generator,2012-08-01
+B-S054,B,Region 4,Ground shelter,A,4,1.1,Unstable,Grid only,2015-08-01
+B-S055,B,Region 3,Rooftop,A,3,2.28,Stable,Grid only,2019-02-01
+B-S056,B,Region 2,Tower,A,4,1.35,Stable,Grid only,2014-01-01
+B-S057,B,Region 3,Rooftop,B,2,1.95,Stable,Grid only,2014-05-01
+B-S058,B,Region 5,Rooftop,C,2,2.68,Unstable,Grid + generator,2014-02-01
+B-S059,B,Region 6,Rooftop,A,2,1.95,Unstable,Solar hybrid,2022-10-01
+B-S060,B,Region 2,Rooftop,B,1,1.58,Unstable,Grid + generator,2021-12-01
+B-S061,B,Region 5,Tower,C,2,1.44,Stable,Grid only,2019-11-01
+B-S062,B,Region 2,Ground shelter,C,1,1.99,Unstable,Solar hybrid,2017-02-01
+B-S063,B,Region 3,Rooftop,C,2,1.49,Unstable,Grid + generator,2014-02-01
+B-S064,B,Region 5,Ground shelter,A,2,1.49,Off-grid,Solar off-grid,2017-08-01
+B-S065,B,Region 2,Ground shelter,C,3,1.73,Unstable,Grid + generator,2013-10-01
+B-S066,B,Region 4,Rooftop,C,2,3.97,Stable,Grid only,2020-04-01
+B-S067,B,Region 4,Ground shelter,B,4,1.87,Stable,Grid only,2016-12-01
+B-S068,B,Region 6,Tower,B,4,2.25,Off-grid,Solar off-grid,2019-02-01
+B-S069,B,Region 2,Tower,A,2,1.12,Unstable,Grid + generator,2021-02-01
+B-S070,B,Region 5,Ground shelter,A,3,1.89,Unstable,Grid + generator,2012-02-01
+B-S071,B,Region 1,Tower,B,3,1.44,Unstable,Grid + generator,2017-03-01
+B-S072,B,Region 4,Ground shelter,B,2,2.13,Unstable,Grid + generator,2021-04-01
+B-S073,B,Region 4,Rooftop,A,2,1.11,Off-grid,Solar off-grid,2018-04-01
+B-S074,B,Region 2,Tower,B,3,1.66,Unstable,Solar hybrid,2018-10-01
+B-S075,B,Region 3,Ground shelter,C,2,2.19,Unstable,Grid + generator,2016-11-01
+B-S076,B,Region 3,Ground shelter,B,3,2.19,Unstable,Grid only,2019-11-01
+B-S077,B,Region 2,Tower,C,1,3.32,Unstable,Solar hybrid,2019-11-01
+B-S078,B,Region 1,Tower,A,2,3.17,Stable,Grid only,2021-06-01
+B-S079,B,Region 4,Rooftop,C,1,1.51,Stable,Solar hybrid,2019-03-01
+B-S080,B,Region 6,Ground shelter,A,4,1.63,Stable,Grid only,2018-02-01
+B-S081,B,Region 1,Tower,A,4,2.33,Unstable,Grid + generator,2017-08-01
+B-S082,B,Region 6,Tower,C,2,2.03,Stable,Grid only,2017-04-01
+B-S083,B,Region 3,Ground shelter,C,2,2.86,Stable,Grid only,2019-04-01
+B-S084,B,Region 4,Tower,B,3,2.23,Stable,Solar hybrid,2012-12-01
+B-S085,B,Region 3,Rooftop,C,3,1.04,Stable,Grid only,2020-07-01
+B-S086,B,Region 3,Rooftop,C,1,1.63,Unstable,Grid + generator,2014-05-01
+B-S087,B,Region 1,Tower,C,2,2.01,Stable,Grid only,2017-03-01
+B-S088,B,Region 4,Tower,C,2,1.0,Stable,Grid only,2015-11-01
+B-S089,B,Region 2,Rooftop,B,3,1.47,Off-grid,Solar off-grid,2021-08-01
+B-S090,B,Region 4,Rooftop,C,2,1.62,Unstable,Grid + generator,2013-12-01
+B-S091,B,Region 4,Tower,C,2,2.18,Off-grid,Solar off-grid,2019-11-01
+B-S092,B,Region 4,Tower,A,4,1.88,Unstable,Solar hybrid,2020-02-01
+B-S093,B,Region 3,Tower,C,2,2.31,Unstable,Grid + generator,2023-06-01
+B-S094,B,Region 5,Tower,C,3,2.07,Off-grid,Solar off-grid,2021-03-01
+B-S095,B,Region 1,Tower,C,3,2.22,Unstable,Grid only,2016-01-01
+B-S096,B,Region 1,Rooftop,B,2,1.22,Stable,Grid only,2015-07-01
+B-S097,B,Region 4,Tower,A,2,2.61,Stable,Grid only,2018-07-01
+B-S098,B,Region 1,Tower,C,3,3.16,Stable,Solar hybrid,2023-04-01
+B-S099,B,Region 1,Tower,C,2,2.81,Stable,Grid only,2016-11-01
+B-S100,B,Region 1,Ground shelter,C,2,1.33,Stable,Grid only,2017-11-01
+B-S101,B,Region 3,Tower,A,4,1.58,Unstable,Grid + generator,2021-11-01
+B-S102,B,Region 4,Ground shelter,A,2,1.8,Stable,Grid only,2018-12-01
+B-S103,B,Region 2,Ground shelter,B,3,1.68,Stable,Grid only,2014-02-01
+B-S104,B,Region 1,Tower,C,2,1.59,Unstable,Solar hybrid,2021-02-01
+B-S105,B,Region 5,Ground shelter,B,2,1.5,Unstable,Grid + generator,2019-03-01
+B-S106,B,Region 3,Tower,C,1,1.89,Unstable,Grid + generator,2017-02-01
+B-S107,B,Region 5,Tower,B,4,1.44,Unstable,Grid + generator,2013-12-01
+B-S108,B,Region 1,Tower,C,1,1.65,Stable,Grid only,2015-06-01
+B-S109,B,Region 2,Rooftop,A,3,1.58,Stable,Grid only,2016-01-01
+B-S110,B,Region 4,Rooftop,B,2,4.13,Stable,Grid only,2020-10-01
+B-S111,B,Region 5,Tower,B,3,2.18,Stable,Grid only,2016-04-01
+B-S112,B,Region 6,Rooftop,B,4,1.8,Unstable,Solar hybrid,2019-04-01
+B-S113,B,Region 2,Tower,B,3,2.46,Unstable,Solar hybrid,2012-05-01
+B-S114,B,Region 6,Tower,B,1,3.06,Stable,Grid only,2016-10-01
+B-S115,B,Region 4,Rooftop,B,4,1.25,Stable,Grid only,2019-11-01
+B-S116,B,Region 4,Tower,B,4,2.28,Stable,Grid only,2022-09-01
+B-S117,B,Region 6,Rooftop,B,1,1.44,Unstable,Solar hybrid,2020-10-01
+B-S118,B,Region 5,Tower,C,1,2.89,Unstable,Solar hybrid,2018-06-01
+B-S119,B,Region 6,Rooftop,B,3,2.42,Unstable,Solar hybrid,2023-06-01
+B-S120,B,Region 4,Tower,B,3,3.97,Stable,Grid only,2020-10-01
+B-S121,B,Region 6,Tower,B,3,1.83,Stable,Grid only,2021-04-01
+B-S122,B,Region 1,Tower,C,2,2.72,Stable,Grid only,2014-08-01
+B-S123,B,Region 6,Tower,A,2,2.46,Off-grid,Solar off-grid,2012-01-01
+B-S124,B,Region 4,Rooftop,C,1,1.75,Off-grid,Solar off-grid,2020-05-01
+B-S125,B,Region 4,Tower,B,3,1.53,Stable,Grid only,2019-03-01
+B-S126,B,Region 2,Rooftop,A,3,2.55,Stable,Grid only,2017-03-01
+B-S127,B,Region 5,Rooftop,C,1,1.82,Stable,Grid only,2023-05-01
+B-S128,B,Region 2,Tower,C,2,2.31,Off-grid,Solar off-grid,2017-04-01
+B-S129,B,Region 4,Rooftop,B,4,1.56,Unstable,Grid + generator,2016-06-01
+B-S130,B,Region 4,Rooftop,C,2,2.95,Stable,Grid only,2015-05-01
+C-S001,C,Region 2,Tower,A,4,2.45,Stable,Grid only,2020-10-01
+C-S002,C,Region 2,Tower,C,1,2.55,Stable,Grid only,2020-11-01
+C-S003,C,Region 3,Rooftop,C,2,3.46,Stable,Grid only,2021-12-01
+C-S004,C,Region 3,Tower,B,1,2.4,Stable,Grid only,2016-05-01
+C-S005,C,Region 2,Ground shelter,C,2,1.46,Unstable,Solar hybrid,2019-03-01
+C-S006,C,Region 4,Ground shelter,B,3,2.12,Stable,Grid only,2018-04-01
+C-S007,C,Region 6,Tower,B,2,1.75,Stable,Solar hybrid,2016-08-01
+C-S008,C,Region 6,Rooftop,B,4,1.91,Unstable,Grid + generator,2020-02-01
+C-S009,C,Region 6,Rooftop,C,1,2.06,Stable,Grid only,2012-03-01
+C-S010,C,Region 2,Rooftop,B,1,1.76,Stable,Grid only,2013-07-01
+C-S011,C,Region 5,Rooftop,B,2,3.64,Unstable,Solar hybrid,2019-04-01
+C-S012,C,Region 1,Tower,B,1,1.13,Unstable,Grid + generator,2012-09-01
+C-S013,C,Region 5,Tower,B,3,1.93,Unstable,Solar hybrid,2017-02-01
+C-S014,C,Region 6,Tower,C,2,1.47,Stable,Grid only,2023-03-01
+C-S015,C,Region 6,Tower,C,2,2.19,Unstable,Grid + generator,2018-07-01
+C-S016,C,Region 4,Rooftop,B,3,1.33,Unstable,Grid + generator,2019-10-01
+C-S017,C,Region 1,Tower,C,1,3.3,Unstable,Grid + generator,2020-08-01
+C-S018,C,Region 2,Ground shelter,A,4,1.88,Unstable,Solar hybrid,2016-02-01
+C-S019,C,Region 4,Ground shelter,C,1,2.14,Stable,Grid only,2015-11-01
+C-S020,C,Region 6,Tower,B,3,3.82,Unstable,Solar hybrid,2020-08-01
+C-S021,C,Region 6,Ground shelter,B,2,1.92,Stable,Grid only,2017-11-01
+C-S022,C,Region 3,Rooftop,B,1,1.89,Stable,Grid only,2014-02-01
+C-S023,C,Region 3,Tower,C,2,1.73,Stable,Solar hybrid,2016-04-01
+C-S024,C,Region 1,Tower,C,1,1.2,Off-grid,Solar off-grid,2016-04-01
+C-S025,C,Region 2,Rooftop,B,3,1.46,Unstable,Grid + generator,2019-05-01
+C-S026,C,Region 6,Tower,A,4,1.89,Unstable,Grid + generator,2017-07-01
+C-S027,C,Region 4,Tower,C,1,2.27,Unstable,Grid + generator,2016-02-01
+C-S028,C,Region 3,Ground shelter,C,2,1.03,Stable,Grid only,2016-09-01
+C-S029,C,Region 2,Tower,C,3,3.36,Stable,Grid only,2022-05-01
+C-S030,C,Region 1,Tower,A,4,1.71,Unstable,Grid + generator,2019-12-01
+C-S031,C,Region 4,Tower,B,1,1.34,Unstable,Solar hybrid,2017-09-01
+C-S032,C,Region 4,Tower,A,4,1.86,Off-grid,Solar off-grid,2019-05-01
+C-S033,C,Region 6,Tower,B,3,1.87,Unstable,Solar hybrid,2014-11-01
+C-S034,C,Region 5,Tower,A,2,2.34,Unstable,Solar hybrid,2021-07-01
+C-S035,C,Region 5,Ground shelter,C,1,1.52,Unstable,Grid + generator,2015-11-01
+C-S036,C,Region 5,Rooftop,B,3,2.32,Off-grid,Solar off-grid,2019-03-01
+C-S037,C,Region 5,Tower,C,1,2.05,Stable,Grid only,2020-03-01
+C-S038,C,Region 2,Tower,C,1,2.1,Unstable,Grid + generator,2016-12-01
+C-S039,C,Region 2,Rooftop,C,2,3.02,Stable,Grid only,2014-11-01
+C-S040,C,Region 4,Tower,B,2,1.63,Unstable,Grid + generator,2015-07-01
+C-S041,C,Region 6,Ground shelter,A,3,2.4,Unstable,Grid + generator,2020-09-01
+C-S042,C,Region 1,Tower,B,3,2.29,Unstable,Grid + generator,2017-02-01
+C-S043,C,Region 5,Tower,C,2,3.41,Unstable,Grid only,2021-04-01
+C-S044,C,Region 2,Tower,C,2,1.78,Unstable,Grid + generator,2020-01-01
+C-S045,C,Region 6,Tower,A,3,0.9,Unstable,Solar hybrid,2016-02-01
+C-S046,C,Region 5,Tower,C,1,2.16,Off-grid,Solar off-grid,2021-06-01
+C-S047,C,Region 6,Tower,C,1,2.29,Stable,Grid only,2021-10-01
+C-S048,C,Region 2,Tower,A,3,2.56,Unstable,Grid + generator,2018-07-01
+C-S049,C,Region 6,Ground shelter,A,3,1.36,Stable,Grid only,2019-10-01
+C-S050,C,Region 4,Rooftop,C,1,1.51,Off-grid,Solar off-grid,2016-07-01
+C-S051,C,Region 2,Tower,C,3,1.93,Stable,Grid only,2019-03-01
+C-S052,C,Region 5,Ground shelter,A,4,2.0,Off-grid,Solar off-grid,2016-04-01
+C-S053,C,Region 1,Rooftop,B,3,0.9,Stable,Grid only,2017-04-01
+C-S054,C,Region 2,Rooftop,B,3,1.96,Stable,Grid only,2015-07-01
+C-S055,C,Region 6,Ground shelter,A,4,2.35,Stable,Grid only,2016-05-01
+C-S056,C,Region 5,Tower,B,4,1.0,Unstable,Solar hybrid,2020-05-01
+C-S057,C,Region 3,Tower,B,3,1.23,Unstable,Grid + generator,2019-04-01
+C-S058,C,Region 3,Tower,C,1,2.36,Stable,Grid only,2014-11-01
+C-S059,C,Region 5,Tower,A,2,1.68,Unstable,Grid + generator,2019-08-01
+C-S060,C,Region 3,Rooftop,B,4,1.68,Off-grid,Solar off-grid,2022-03-01
+C-S061,C,Region 2,Rooftop,C,2,2.45,Stable,Grid + generator,2019-07-01
+C-S062,C,Region 6,Ground shelter,C,2,1.2,Unstable,Grid + generator,2019-08-01
+C-S063,C,Region 1,Tower,C,1,2.81,Off-grid,Solar off-grid,2016-05-01
+C-S064,C,Region 2,Tower,A,4,1.65,Stable,Grid only,2023-06-01
+C-S065,C,Region 2,Rooftop,A,2,3.6,Off-grid,Solar off-grid,2019-10-01
+C-S066,C,Region 4,Ground shelter,A,4,2.24,Unstable,Grid + generator,2015-08-01
+C-S067,C,Region 2,Rooftop,C,1,1.36,Stable,Grid + generator,2021-01-01
+C-S068,C,Region 4,Tower,A,2,2.0,Unstable,Grid + generator,2022-09-01
+C-S069,C,Region 1,Rooftop,C,2,1.76,Unstable,Solar hybrid,2017-03-01
+C-S070,C,Region 5,Tower,B,3,2.06,Stable,Solar hybrid,2018-09-01
+C-S071,C,Region 5,Tower,C,1,2.15,Stable,Grid only,2018-06-01
+C-S072,C,Region 6,Rooftop,C,2,2.37,Unstable,Solar hybrid,2017-06-01
+C-S073,C,Region 2,Tower,C,1,2.69,Stable,Grid only,2020-07-01
+C-S074,C,Region 1,Tower,B,1,1.34,Unstable,Solar hybrid,2018-01-01
+C-S075,C,Region 2,Tower,C,1,0.9,Stable,Grid only,2015-10-01
+C-S076,C,Region 3,Ground shelter,C,2,2.33,Stable,Grid only,2023-03-01
+C-S077,C,Region 4,Rooftop,C,2,1.79,Stable,Grid only,2015-10-01
+C-S078,C,Region 3,Rooftop,B,1,1.77,Off-grid,Solar off-grid,2016-04-01
+C-S079,C,Region 1,Tower,B,1,0.9,Stable,Grid only,2013-05-01
+C-S080,C,Region 4,Ground shelter,B,2,1.51,Off-grid,Solar off-grid,2020-07-01
+C-S081,C,Region 5,Tower,C,1,2.02,Unstable,Grid + generator,2018-11-01
+C-S082,C,Region 4,Tower,C,2,2.06,Unstable,Solar hybrid,2012-04-01
+C-S083,C,Region 5,Rooftop,B,1,1.57,Stable,Grid only,2016-11-01
+C-S084,C,Region 1,Tower,B,2,2.47,Stable,Grid only,2012-03-01
+C-S085,C,Region 5,Tower,A,4,2.14,Unstable,Solar hybrid,2019-12-01
+C-S086,C,Region 6,Rooftop,A,4,1.72,Unstable,Solar hybrid,2014-04-01
+C-S087,C,Region 3,Tower,C,3,2.13,Stable,Grid only,2019-09-01
+C-S088,C,Region 4,Tower,C,2,1.7,Stable,Grid only,2017-12-01
+C-S089,C,Region 4,Tower,C,2,2.08,Unstable,Solar hybrid,2016-12-01
+C-S090,C,Region 1,Tower,A,2,1.46,Unstable,Solar hybrid,2016-09-01
+C-S091,C,Region 6,Rooftop,C,1,2.58,Stable,Solar hybrid,2018-07-01
+C-S092,C,Region 5,Ground shelter,B,2,1.74,Unstable,Solar hybrid,2017-10-01
+C-S093,C,Region 1,Ground shelter,C,3,1.72,Stable,Grid only,2016-06-01
+C-S094,C,Region 4,Rooftop,C,2,1.5,Unstable,Grid + generator,2018-06-01
+C-S095,C,Region 1,Tower,C,2,1.15,Stable,Grid only,2023-09-01
+C-S096,C,Region 3,Ground shelter,B,1,1.1,Stable,Grid only,2017-01-01
+C-S097,C,Region 3,Rooftop,C,1,1.63,Unstable,Grid + generator,2017-09-01
+C-S098,C,Region 2,Tower,B,2,1.45,Unstable,Grid + generator,2019-05-01
+C-S099,C,Region 3,Tower,C,1,3.19,Stable,Grid only,2020-04-01
+C-S100,C,Region 6,Tower,C,2,2.14,Unstable,Grid + generator,2018-04-01
+C-S101,C,Region 3,Rooftop,C,2,2.07,Stable,Grid only,2016-05-01
+C-S102,C,Region 1,Rooftop,C,2,2.76,Stable,Grid only,2023-10-01
+C-S103,C,Region 2,Tower,C,2,2.36,Stable,Grid only,2017-10-01
+C-S104,C,Region 2,Tower,C,2,1.3,Off-grid,Solar off-grid,2019-09-01
+C-S105,C,Region 3,Ground shelter,C,1,1.41,Unstable,Solar hybrid,2022-01-01
+C-S106,C,Region 6,Ground shelter,A,4,1.36,Unstable,Grid + generator,2018-11-01
+C-S107,C,Region 5,Tower,C,2,2.19,Unstable,Grid + generator,2019-09-01
+C-S108,C,Region 3,Rooftop,C,3,2.11,Unstable,Grid + generator,2018-09-01
+C-S109,C,Region 5,Tower,A,4,3.44,Unstable,Grid + generator,2017-10-01
+C-S110,C,Region 2,Tower,B,4,2.46,Stable,Grid only,2019-12-01
+C-S111,C,Region 3,Tower,B,3,1.21,Off-grid,Solar off-grid,2019-12-01
+C-S112,C,Region 3,Tower,C,3,2.34,Unstable,Grid + generator,2016-04-01
+C-S113,C,Region 6,Tower,C,2,1.82,Stable,Solar hybrid,2013-07-01
+C-S114,C,Region 6,Tower,C,1,2.13,Unstable,Grid only,2017-04-01
+C-S115,C,Region 1,Tower,C,2,1.57,Stable,Grid only,2021-04-01
+C-S116,C,Region 6,Ground shelter,C,2,1.68,Stable,Solar hybrid,2015-04-01
+C-S117,C,Region 4,Ground shelter,C,3,2.52,Stable,Grid + generator,2021-11-01
+C-S118,C,Region 5,Ground shelter,A,4,3.08,Unstable,Grid + generator,2016-11-01
+C-S119,C,Region 6,Rooftop,A,2,2.08,Off-grid,Solar off-grid,2016-02-01
+C-S120,C,Region 1,Tower,C,2,1.65,Stable,Grid only,2023-05-01
+C-S121,C,Region 6,Rooftop,C,1,2.63,Off-grid,Solar off-grid,2018-09-01
+C-S122,C,Region 5,Tower,C,1,1.66,Unstable,Grid + generator,2016-04-01
+C-S123,C,Region 4,Rooftop,C,2,1.99,Stable,Grid only,2020-01-01
+C-S124,C,Region 4,Tower,A,2,5.28,Unstable,Solar hybrid,2020-03-01
+C-S125,C,Region 5,Tower,B,2,2.45,Stable,Grid only,2021-12-01
+C-S126,C,Region 1,Rooftop,B,2,1.12,Unstable,Grid + generator,2022-07-01
+C-S127,C,Region 4,Rooftop,C,2,1.71,Unstable,Grid + generator,2022-06-01
+C-S128,C,Region 2,Ground shelter,B,4,1.27,Stable,Grid only,2020-09-01
+C-S129,C,Region 1,Tower,C,1,1.11,Unstable,Grid + generator,2023-05-01
+C-S130,C,Region 1,Tower,B,1,2.2,Unstable,Grid + generator,2015-08-01
+D-S001,D,Region 5,Ground shelter,C,2,2.06,Stable,Grid only,2017-01-01
+D-S002,D,Region 6,Ground shelter,B,3,3.75,Off-grid,Solar off-grid,2014-03-01
+D-S003,D,Region 5,Tower,C,2,1.16,Stable,Grid only,2013-11-01
+D-S004,D,Region 3,Rooftop,C,2,1.67,Stable,Grid only,2014-09-01
+D-S005,D,Region 2,Ground shelter,B,2,1.62,Stable,Grid only,2012-06-01
+D-S006,D,Region 4,Ground shelter,B,2,1.4,Stable,Grid only,2017-01-01
+D-S007,D,Region 5,Tower,C,3,1.46,Stable,Grid only,2016-01-01
+D-S008,D,Region 2,Tower,C,1,1.58,Stable,Grid only,2017-12-01
+D-S009,D,Region 2,Ground shelter,C,3,1.46,Stable,Grid only,2015-02-01
+D-S010,D,Region 6,Ground shelter,C,2,1.7,Unstable,Grid + generator,2017-06-01
+D-S011,D,Region 3,Tower,B,2,2.5,Unstable,Solar hybrid,2020-09-01
+D-S012,D,Region 4,Tower,B,3,2.57,Stable,Grid only,2014-01-01
+D-S013,D,Region 1,Tower,A,2,1.26,Stable,Grid only,2020-05-01
+D-S014,D,Region 6,Tower,C,1,2.5,Stable,Grid only,2020-08-01
+D-S015,D,Region 3,Tower,B,3,1.53,Unstable,Grid + generator,2016-12-01
+D-S016,D,Region 4,Rooftop,A,3,2.22,Stable,Grid only,2013-05-01
+D-S017,D,Region 5,Tower,C,2,1.81,Unstable,Grid + generator,2017-01-01
+D-S018,D,Region 6,Tower,A,2,3.14,Stable,Grid only,2023-01-01
+D-S019,D,Region 4,Ground shelter,B,3,1.75,Off-grid,Solar off-grid,2021-07-01
+D-S020,D,Region 2,Tower,B,2,1.53,Stable,Grid only,2019-01-01
+D-S021,D,Region 3,Tower,C,1,1.15,Stable,Solar hybrid,2020-01-01
+D-S022,D,Region 1,Tower,C,3,1.49,Stable,Grid only,2018-09-01
+D-S023,D,Region 3,Ground shelter,C,2,1.86,Stable,Grid only,2014-08-01
+D-S024,D,Region 6,Tower,B,3,2.88,Stable,Grid only,2017-08-01
+D-S025,D,Region 3,Rooftop,C,1,1.68,Stable,Grid only,2014-08-01
+D-S026,D,Region 5,Tower,C,1,1.29,Stable,Grid only,2023-01-01
+D-S027,D,Region 4,Tower,C,2,2.2,Stable,Grid only,2018-08-01
+D-S028,D,Region 2,Tower,B,3,2.18,Stable,Grid only,2017-02-01
+D-S029,D,Region 4,Ground shelter,C,2,1.38,Stable,Grid only,2016-06-01
+D-S030,D,Region 2,Tower,C,2,1.58,Stable,Grid only,2019-03-01
+D-S031,D,Region 4,Rooftop,C,2,2.07,Stable,Grid only,2012-03-01
+D-S032,D,Region 1,Rooftop,C,3,2.03,Stable,Grid only,2023-06-01
+D-S033,D,Region 5,Ground shelter,B,3,1.27,Stable,Grid only,2022-07-01
+D-S034,D,Region 4,Rooftop,C,2,1.28,Stable,Grid only,2020-02-01
+D-S035,D,Region 2,Ground shelter,C,2,1.35,Stable,Grid only,2017-12-01
+D-S036,D,Region 5,Tower,A,4,1.58,Stable,Grid only,2020-11-01
+D-S037,D,Region 6,Ground shelter,B,2,1.41,Stable,Solar hybrid,2013-06-01
+D-S038,D,Region 2,Tower,C,1,2.24,Stable,Grid only,2014-08-01
+D-S039,D,Region 6,Ground shelter,C,2,1.41,Stable,Grid only,2014-02-01
+D-S040,D,Region 6,Tower,B,1,1.93,Stable,Grid only,2019-05-01
+D-S041,D,Region 1,Ground shelter,B,1,1.78,Unstable,Solar hybrid,2020-04-01
+D-S042,D,Region 6,Tower,C,2,0.98,Stable,Grid only,2016-12-01
+D-S043,D,Region 2,Tower,C,1,2.51,Stable,Grid + generator,2019-02-01
+D-S044,D,Region 6,Rooftop,C,2,3.03,Stable,Grid only,2018-10-01
+D-S045,D,Region 3,Ground shelter,A,3,2.99,Unstable,Grid + generator,2017-06-01
+D-S046,D,Region 1,Ground shelter,B,4,1.69,Unstable,Solar hybrid,2018-07-01
+D-S047,D,Region 3,Rooftop,A,3,1.71,Stable,Grid only,2017-04-01
+D-S048,D,Region 1,Tower,C,2,1.39,Unstable,Solar hybrid,2019-12-01
+D-S049,D,Region 4,Rooftop,C,1,0.94,Stable,Grid only,2012-11-01
+D-S050,D,Region 2,Ground shelter,C,2,1.92,Unstable,Grid + generator,2018-11-01
+D-S051,D,Region 5,Tower,C,2,2.42,Unstable,Grid + generator,2019-06-01
+D-S052,D,Region 1,Tower,B,4,1.76,Unstable,Grid + generator,2020-08-01
+D-S053,D,Region 5,Tower,C,2,1.17,Unstable,Grid + generator,2021-12-01
+D-S054,D,Region 3,Rooftop,C,3,1.97,Unstable,Grid only,2020-02-01
+D-S055,D,Region 1,Tower,C,3,1.92,Stable,Grid only,2023-04-01
+D-S056,D,Region 3,Tower,B,1,2.78,Stable,Grid only,2019-08-01
+D-S057,D,Region 3,Tower,B,4,1.73,Stable,Grid only,2012-04-01
+D-S058,D,Region 3,Tower,B,3,2.44,Stable,Grid only,2021-10-01
+D-S059,D,Region 5,Tower,B,2,1.09,Stable,Grid only,2015-03-01
+D-S060,D,Region 2,Ground shelter,C,2,2.5,Unstable,Grid + generator,2014-10-01
+D-S061,D,Region 4,Tower,A,3,1.14,Stable,Solar hybrid,2016-06-01
+D-S062,D,Region 3,Rooftop,A,4,2.66,Stable,Solar hybrid,2021-06-01
+D-S063,D,Region 3,Rooftop,B,3,0.9,Stable,Grid only,2015-09-01
+D-S064,D,Region 5,Tower,C,2,1.58,Unstable,Grid only,2015-11-01
+D-S065,D,Region 2,Ground shelter,B,1,2.57,Stable,Solar hybrid,2020-03-01
+D-S066,D,Region 3,Rooftop,C,2,2.39,Stable,Grid only,2013-11-01
+D-S067,D,Region 1,Tower,B,2,3.11,Off-grid,Solar off-grid,2019-06-01
+D-S068,D,Region 2,Rooftop,A,4,3.87,Stable,Grid only,2020-09-01
+D-S069,D,Region 1,Tower,C,2,2.21,Unstable,Grid + generator,2015-03-01
+D-S070,D,Region 6,Rooftop,B,2,2.27,Stable,Grid only,2020-06-01
+D-S071,D,Region 4,Ground shelter,C,2,0.9,Unstable,Grid + generator,2020-01-01
+D-S072,D,Region 6,Rooftop,B,3,1.29,Stable,Grid only,2012-01-01
+D-S073,D,Region 1,Tower,C,2,2.44,Off-grid,Solar off-grid,2015-09-01
+D-S074,D,Region 2,Tower,C,3,1.29,Stable,Grid only,2023-04-01
+D-S075,D,Region 6,Rooftop,B,1,2.89,Unstable,Grid + generator,2017-09-01
+D-S076,D,Region 3,Ground shelter,A,4,1.41,Stable,Grid only,2017-03-01
+D-S077,D,Region 1,Tower,C,2,2.36,Stable,Grid only,2014-02-01
+D-S078,D,Region 5,Tower,B,3,1.14,Stable,Grid only,2023-08-01
+D-S079,D,Region 3,Tower,B,3,1.5,Stable,Grid only,2018-12-01
+D-S080,D,Region 5,Tower,B,3,1.86,Stable,Grid only,2015-02-01
+D-S081,D,Region 1,Ground shelter,B,3,2.85,Stable,Grid only,2017-02-01
+D-S082,D,Region 3,Ground shelter,B,3,1.68,Stable,Grid only,2014-08-01
+D-S083,D,Region 2,Rooftop,C,1,2.06,Stable,Grid only,2013-08-01
+D-S084,D,Region 5,Tower,C,1,2.33,Stable,Grid only,2017-04-01
+D-S085,D,Region 5,Tower,C,2,1.5,Stable,Grid only,2017-12-01
+D-S086,D,Region 2,Tower,B,1,1.54,Stable,Grid + generator,2020-10-01
+D-S087,D,Region 6,Ground shelter,C,2,2.29,Unstable,Grid + generator,2017-04-01
+D-S088,D,Region 4,Tower,B,2,1.83,Stable,Grid only,2021-06-01
+D-S089,D,Region 4,Tower,C,2,2.03,Unstable,Grid + generator,2022-10-01
+D-S090,D,Region 4,Tower,C,1,2.14,Stable,Grid only,2023-03-01
+D-S091,D,Region 3,Tower,C,2,1.7,Stable,Grid only,2017-02-01
+D-S092,D,Region 6,Rooftop,C,2,2.37,Unstable,Grid + generator,2017-04-01
+D-S093,D,Region 1,Tower,C,1,2.14,Stable,Grid only,2020-06-01
+D-S094,D,Region 4,Tower,C,2,1.71,Unstable,Grid + generator,2016-08-01
+D-S095,D,Region 1,Tower,C,1,1.75,Stable,Grid only,2022-11-01
+D-S096,D,Region 3,Rooftop,B,3,1.58,Stable,Grid only,2021-07-01
+D-S097,D,Region 3,Tower,C,2,1.74,Unstable,Grid + generator,2018-11-01
+D-S098,D,Region 6,Tower,A,4,1.61,Stable,Grid only,2017-01-01
+D-S099,D,Region 1,Tower,C,2,1.41,Stable,Grid only,2019-05-01
+D-S100,D,Region 4,Tower,C,2,1.7,Unstable,Grid + generator,2018-01-01
+D-S101,D,Region 5,Rooftop,C,2,1.97,Unstable,Grid + generator,2019-05-01
+D-S102,D,Region 1,Rooftop,B,3,1.56,Stable,Grid only,2014-11-01
+D-S103,D,Region 4,Rooftop,C,1,3.39,Off-grid,Solar off-grid,2017-02-01
+D-S104,D,Region 1,Tower,B,3,2.57,Unstable,Solar hybrid,2015-01-01
+D-S105,D,Region 3,Rooftop,B,3,2.09,Stable,Grid only,2018-09-01
+D-S106,D,Region 4,Tower,B,3,1.8,Off-grid,Solar off-grid,2018-08-01
+D-S107,D,Region 4,Tower,B,2,1.67,Stable,Grid only,2019-08-01
+D-S108,D,Region 4,Rooftop,C,2,2.09,Stable,Grid only,2022-09-01
+D-S109,D,Region 5,Tower,B,3,0.9,Stable,Grid only,2020-01-01
+D-S110,D,Region 6,Ground shelter,A,2,1.68,Stable,Grid only,2018-09-01
+E-S001,E,Region 6,Tower,C,2,1.62,Unstable,Grid + generator,2019-12-01
+E-S002,E,Region 2,Tower,B,3,1.66,Unstable,Grid + generator,2023-08-01
+E-S003,E,Region 3,Rooftop,C,3,3.6,Unstable,Grid + generator,2019-02-01
+E-S004,E,Region 4,Ground shelter,A,3,1.75,Unstable,Grid + generator,2019-02-01
+E-S005,E,Region 2,Rooftop,B,2,2.07,Unstable,Solar hybrid,2016-03-01
+E-S006,E,Region 5,Tower,C,1,1.1,Off-grid,Solar off-grid,2021-05-01
+E-S007,E,Region 6,Tower,C,2,2.25,Stable,Grid + generator,2020-09-01
+E-S008,E,Region 4,Tower,C,1,2.45,Unstable,Grid + generator,2023-07-01
+E-S009,E,Region 5,Rooftop,C,2,1.69,Stable,Grid only,2023-06-01
+E-S010,E,Region 5,Rooftop,C,2,2.35,Unstable,Grid + generator,2018-09-01
+E-S011,E,Region 1,Tower,C,3,1.58,Unstable,Grid + generator,2018-10-01
+E-S012,E,Region 5,Ground shelter,C,1,2.1,Off-grid,Solar off-grid,2014-12-01
+E-S013,E,Region 2,Tower,C,2,1.99,Unstable,Grid + generator,2016-08-01
+E-S014,E,Region 6,Ground shelter,C,3,2.27,Off-grid,Solar off-grid,2017-02-01
+E-S015,E,Region 5,Tower,C,2,1.42,Unstable,Solar hybrid,2021-01-01
+E-S016,E,Region 6,Tower,C,2,1.59,Unstable,Grid + generator,2014-05-01
+E-S017,E,Region 6,Tower,B,2,2.09,Stable,Grid only,2015-02-01
+E-S018,E,Region 2,Tower,B,3,2.29,Stable,Grid only,2022-07-01
+E-S019,E,Region 6,Rooftop,C,1,2.8,Off-grid,Solar off-grid,2012-12-01
+E-S020,E,Region 2,Rooftop,B,2,1.46,Off-grid,Solar off-grid,2020-12-01
+E-S021,E,Region 5,Rooftop,B,1,1.88,Stable,Grid only,2012-02-01
+E-S022,E,Region 6,Ground shelter,B,2,1.69,Unstable,Grid + generator,2019-12-01
+E-S023,E,Region 6,Tower,A,4,1.99,Unstable,Grid + generator,2014-06-01
+E-S024,E,Region 4,Ground shelter,C,3,1.57,Unstable,Solar hybrid,2019-04-01
+E-S025,E,Region 6,Ground shelter,B,2,0.9,Stable,Grid only,2018-08-01
+E-S026,E,Region 3,Tower,C,3,2.01,Off-grid,Solar off-grid,2020-03-01
+E-S027,E,Region 5,Rooftop,C,2,1.48,Stable,Grid only,2016-04-01
+E-S028,E,Region 5,Tower,C,3,3.1,Off-grid,Solar off-grid,2015-10-01
+E-S029,E,Region 3,Rooftop,B,2,2.19,Unstable,Grid + generator,2013-11-01
+E-S030,E,Region 4,Tower,A,4,4.66,Off-grid,Solar off-grid,2021-06-01
+E-S031,E,Region 3,Rooftop,C,2,2.51,Stable,Grid + generator,2021-07-01
+E-S032,E,Region 6,Tower,C,2,1.22,Stable,Grid only,2019-03-01
+E-S033,E,Region 4,Ground shelter,C,2,1.5,Off-grid,Solar off-grid,2015-01-01
+E-S034,E,Region 6,Ground shelter,B,2,1.87,Unstable,Grid + generator,2023-04-01
+E-S035,E,Region 3,Rooftop,C,1,2.46,Stable,Grid only,2019-05-01
+E-S036,E,Region 2,Tower,C,2,2.94,Unstable,Grid + generator,2017-06-01
+E-S037,E,Region 3,Tower,B,2,1.69,Unstable,Grid + generator,2021-02-01
+E-S038,E,Region 4,Ground shelter,C,2,1.93,Off-grid,Solar off-grid,2021-05-01
+E-S039,E,Region 4,Rooftop,B,4,1.21,Off-grid,Solar off-grid,2014-08-01
+E-S040,E,Region 3,Rooftop,A,4,1.62,Stable,Grid only,2021-04-01
+E-S041,E,Region 6,Rooftop,B,4,2.52,Stable,Grid only,2021-02-01
+E-S042,E,Region 5,Tower,C,2,1.36,Unstable,Grid + generator,2012-06-01
+E-S043,E,Region 3,Tower,C,2,0.9,Unstable,Grid + generator,2019-09-01
+E-S044,E,Region 4,Ground shelter,B,1,2.62,Off-grid,Solar off-grid,2023-10-01
+E-S045,E,Region 1,Rooftop,A,4,3.38,Stable,Grid only,2013-02-01
+E-S046,E,Region 4,Rooftop,C,1,1.16,Unstable,Solar hybrid,2014-12-01
+E-S047,E,Region 4,Tower,B,2,2.1,Stable,Grid only,2023-01-01
+E-S048,E,Region 3,Ground shelter,B,3,1.82,Stable,Grid only,2019-07-01
+E-S049,E,Region 3,Tower,C,2,2.12,Stable,Grid only,2015-10-01
+E-S050,E,Region 4,Ground shelter,C,3,1.57,Stable,Grid only,2019-05-01
+E-S051,E,Region 4,Rooftop,C,2,1.94,Stable,Grid only,2021-05-01
+E-S052,E,Region 1,Tower,C,2,2.08,Stable,Grid only,2022-02-01
+E-S053,E,Region 4,Tower,C,2,2.59,Unstable,Solar hybrid,2019-01-01
+E-S054,E,Region 3,Tower,A,4,1.61,Stable,Grid only,2019-10-01
+E-S055,E,Region 5,Tower,C,1,1.34,Stable,Grid only,2018-11-01
+E-S056,E,Region 1,Rooftop,A,3,1.31,Stable,Grid only,2014-05-01
+E-S057,E,Region 3,Rooftop,B,3,1.74,Stable,Grid only,2015-09-01
+E-S058,E,Region 2,Ground shelter,C,2,1.92,Off-grid,Solar off-grid,2019-06-01
+E-S059,E,Region 4,Tower,B,1,2.61,Unstable,Grid only,2017-03-01
+E-S060,E,Region 6,Ground shelter,B,2,2.06,Stable,Grid only,2019-02-01
+E-S061,E,Region 5,Tower,B,2,2.62,Stable,Grid only,2016-07-01
+E-S062,E,Region 2,Tower,B,3,1.99,Stable,Grid only,2018-11-01
+E-S063,E,Region 3,Tower,B,4,1.05,Stable,Grid only,2023-12-01
+E-S064,E,Region 1,Tower,B,2,1.86,Unstable,Solar hybrid,2018-07-01
+E-S065,E,Region 4,Tower,C,2,2.21,Unstable,Grid + generator,2016-08-01
+E-S066,E,Region 4,Ground shelter,C,2,1.25,Unstable,Grid + generator,2019-11-01
+E-S067,E,Region 3,Ground shelter,C,2,3.22,Stable,Grid only,2017-09-01
+E-S068,E,Region 3,Rooftop,C,1,1.35,Unstable,Solar hybrid,2020-11-01
+E-S069,E,Region 2,Tower,B,3,2.82,Unstable,Grid + generator,2020-08-01
+E-S070,E,Region 3,Rooftop,B,3,1.6,Off-grid,Solar off-grid,2022-10-01
+E-S071,E,Region 4,Tower,B,3,1.04,Unstable,Solar hybrid,2015-12-01
+E-S072,E,Region 5,Tower,A,3,1.71,Unstable,Solar hybrid,2015-11-01
+E-S073,E,Region 1,Tower,A,4,1.87,Unstable,Solar hybrid,2019-10-01
+E-S074,E,Region 6,Rooftop,C,1,4.76,Unstable,Solar hybrid,2017-07-01
+E-S075,E,Region 1,Tower,A,3,1.46,Unstable,Grid + generator,2020-03-01
+E-S076,E,Region 5,Rooftop,C,2,2.05,Unstable,Grid + generator,2018-12-01
+E-S077,E,Region 4,Rooftop,C,2,1.84,Unstable,Grid + generator,2016-09-01
+E-S078,E,Region 1,Tower,B,2,1.17,Stable,Grid only,2016-01-01
+E-S079,E,Region 5,Tower,A,3,1.37,Off-grid,Solar off-grid,2018-09-01
+E-S080,E,Region 1,Ground shelter,B,4,1.38,Stable,Solar hybrid,2021-08-01
+E-S081,E,Region 6,Tower,C,1,1.75,Stable,Solar hybrid,2018-10-01
+E-S082,E,Region 4,Ground shelter,C,3,1.74,Stable,Grid only,2021-11-01
+E-S083,E,Region 4,Rooftop,B,3,2.31,Stable,Grid only,2020-08-01
+E-S084,E,Region 2,Rooftop,B,1,1.9,Unstable,Grid + generator,2018-10-01
+E-S085,E,Region 4,Rooftop,B,2,2.47,Off-grid,Solar off-grid,2016-03-01
+E-S086,E,Region 3,Tower,B,1,1.62,Unstable,Grid only,2012-01-01
+E-S087,E,Region 6,Ground shelter,A,4,1.67,Off-grid,Solar off-grid,2016-08-01
+E-S088,E,Region 6,Rooftop,B,3,1.63,Stable,Grid only,2013-04-01
+E-S089,E,Region 2,Rooftop,C,1,1.09,Stable,Grid only,2018-10-01
+E-S090,E,Region 2,Rooftop,C,1,1.27,Unstable,Grid + generator,2017-01-01

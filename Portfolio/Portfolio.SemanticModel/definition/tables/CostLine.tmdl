@@ -1,0 +1,28 @@
+table CostLine
+	lineageTag: eebb9e30-cd5c-5441-afbe-282d69d6d74d
+
+	column line
+		dataType: string
+		lineageTag: c7b105e0-5a46-5255-aa30-85705a2d007f
+		summarizeBy: none
+		sourceColumn: line
+		sortByColumn: line_order
+		annotation SummarizationSetBy = Automatic
+
+	column line_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d89eba1-f08f-5fe4-a457-1609718b5584
+		summarizeBy: none
+		sourceColumn: line_order
+		annotation SummarizationSetBy = Automatic
+
+	partition CostLine = m
+		mode: import
+		source =
+					let
+					Source = #table(type table [line = text, line_order = Int64.Type], {{"Replacement", 1}, {"SLA penalty", 2}, {"Emergency call-out", 3}, {"Total", 4}})
+					in
+					    Source
+
+	annotation PBI_ResultType = Table

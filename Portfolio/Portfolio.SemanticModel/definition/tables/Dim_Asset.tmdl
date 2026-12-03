@@ -1,0 +1,219 @@
+table Dim_Asset
+	lineageTag: cca6c4a1-a0d6-5c12-8e7b-0cdbaab459e9
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: 09900f8c-1066-5e40-956b-8458e79f395a
+		summarizeBy: none
+		sourceColumn: asset_id
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 4eec5324-0fc5-5318-8ab9-4151526e7788
+		summarizeBy: none
+		sourceColumn: category
+		annotation SummarizationSetBy = Automatic
+
+	column technology
+		dataType: string
+		lineageTag: 1f8d9262-a04b-55cb-933b-8aade46de158
+		summarizeBy: none
+		sourceColumn: technology
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		lineageTag: 8cfab03b-07b9-5ff5-86bb-57ce6d61f01d
+		summarizeBy: none
+		sourceColumn: manufacturer
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 6f80faf1-b6da-5b48-a0a1-eb39834f20e8
+		summarizeBy: none
+		sourceColumn: model
+		annotation SummarizationSetBy = Automatic
+
+	column serial_number
+		dataType: string
+		lineageTag: 78261779-30ef-55d1-bea1-6bf611339e82
+		summarizeBy: none
+		sourceColumn: serial_number
+		annotation SummarizationSetBy = Automatic
+
+	column batch_number
+		dataType: string
+		lineageTag: e18d16b1-bcd4-5851-b8c1-3f4d75535731
+		summarizeBy: none
+		sourceColumn: batch_number
+		annotation SummarizationSetBy = Automatic
+
+	column capacity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 640e03c2-89b5-59be-bb4e-2d6dc89b54c2
+		summarizeBy: none
+		sourceColumn: capacity
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_unit
+		dataType: string
+		lineageTag: 3bf9f3e2-fd5e-58e7-b880-271682005972
+		summarizeBy: none
+		sourceColumn: capacity_unit
+		annotation SummarizationSetBy = Automatic
+
+	column commissioning_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f63971ec-22ea-59cf-a7ab-8dbf33b66972
+		summarizeBy: none
+		sourceColumn: commissioning_date
+		annotation SummarizationSetBy = Automatic
+
+	column design_life_years
+		dataType: int64
+		formatString: 0
+		lineageTag: a15dfb80-deb3-53ff-bcd1-2fd7bd5ed45f
+		summarizeBy: none
+		sourceColumn: design_life_years
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 21b9ac91-3cf3-5550-a586-cd8f7a8e5d50
+		summarizeBy: none
+		sourceColumn: status
+		annotation SummarizationSetBy = Automatic
+
+	column retirement_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: d6a4ad0c-58f0-5aec-a251-0bbb15d216cc
+		summarizeBy: none
+		sourceColumn: retirement_date
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer_clean
+		dataType: string
+		lineageTag: 1d6da433-fbfa-502d-86a6-c72c880d64b7
+		summarizeBy: none
+		sourceColumn: manufacturer_clean
+		annotation SummarizationSetBy = Automatic
+
+	column model_clean
+		dataType: string
+		lineageTag: 2fa90f43-bd20-59c1-96c9-98e1bfc17718
+		summarizeBy: none
+		sourceColumn: model_clean
+		annotation SummarizationSetBy = Automatic
+
+	column category_group
+		dataType: string
+		lineageTag: ef65c307-9f36-5ab8-96f0-843238aad33d
+		summarizeBy: none
+		sourceColumn: category_group
+		annotation SummarizationSetBy = Automatic
+
+	column is_battery
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 20ada745-4c77-58b4-affb-cc89f5608daa
+		summarizeBy: none
+		sourceColumn: is_battery
+		annotation SummarizationSetBy = Automatic
+
+	column in_service_cy
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 90e246be-25d1-5950-b6f4-202cd063e08a
+		summarizeBy: none
+		sourceColumn: in_service_cy
+		annotation SummarizationSetBy = Automatic
+
+	column in_service_py
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2cf5569b-0498-5a22-9ce6-65822efecc46
+		summarizeBy: none
+		sourceColumn: in_service_py
+		annotation SummarizationSetBy = Automatic
+
+	column end_of_life_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ed41298e-da66-5d0a-b737-c6a185f250b5
+		summarizeBy: none
+		sourceColumn: end_of_life_date
+		annotation SummarizationSetBy = Automatic
+
+	column eol_status
+		dataType: string
+		lineageTag: 05f4ddad-f24a-54e4-bd74-7d1428dfd2b1
+		summarizeBy: none
+		sourceColumn: eol_status
+		annotation SummarizationSetBy = Automatic
+
+	column has_commissioning_date
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 00d1ce05-4905-593c-97ec-e97513fdc354
+		summarizeBy: none
+		sourceColumn: has_commissioning_date
+		annotation SummarizationSetBy = Automatic
+
+	column serial_duplicate
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 912eaf1f-8002-5346-ab22-0e000178ed60
+		summarizeBy: none
+		sourceColumn: serial_duplicate
+		annotation SummarizationSetBy = Automatic
+
+	column battery_type
+		dataType: string
+		lineageTag: 88a97f3f-9ac3-55ee-ae7f-1f005f6cb29e
+		summarizeBy: none
+		sourceColumn: battery_type
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Asset = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\assets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"capacity", type number}, {"commissioning_date", type date}, {"design_life_years", Int64.Type}, {"purchase_cost_usd", type number}, {"retirement_date", type date}, {"operating_hours", type number}}, "en-US"),
+					ModelMap = #table({"k","c"}, {{"CV4800","CV-4800"}, {"CV9600","CV-9600"}, {"DG25","DG-25"}, {"ES48150","ES-48-150"}, {"KP20","KP-20"}, {"KP30","KP-30"}, {"MB12","MB-12"}, {"MB18","MB-18"}, {"MC030","MC-030"}, {"MC050","MC-050"}, {"MC080","MC-080"}, {"PM48300","PM-48-300"}, {"SP020","SP-020"}, {"SP030","SP-030"}, {"SP045","SP-045"}, {"SP060","SP-060"}, {"SP080","SP-080"}, {"SP100","SP-100"}, {"SV2K","SV-2K"}, {"SV5K","SV-5K"}, {"UL48200","UL-48-200"}, {"UX48400","UX-48-400"}, {"VC48200","VC-48-200"}, {"VL48100","VL-48-100"}, {"VX3000","VX-3000"}, {"VX6000","VX-6000"}}),
+					Canon = {"Voltrax", "VoltaCell", "Ultrix", "Convertis", "PowerMax", "EnerSafe", "Modubox", "Kalmar Power", "HelioMax", "SunVolt", "Dynagen", "PhotoGrid", "Sinuvolt"},
+					Keyed = Table.AddColumn(Typed, "model_key", each Text.Upper(Text.Remove([model], {"-", " "})), type text),
+					Joined = Table.NestedJoin(Keyed, {"model_key"}, ModelMap, {"k"}, "mm", JoinKind.LeftOuter),
+					Expanded = Table.ExpandTableColumn(Joined, "mm", {"c"}, {"model_clean"}),
+					Manuf = Table.AddColumn(Expanded, "manufacturer_clean", each List.First(List.Select(Canon, (c) => Text.StartsWith(Text.Lower(c), Text.Lower(Text.Trim([manufacturer])))), [manufacturer]), type text),
+					IsBat = Table.AddColumn(Manuf, "is_battery", each if Text.EndsWith([category], "battery") then 1 else 0, Int64.Type),
+					Grp = Table.AddColumn(IsBat, "category_group", each if [is_battery] = 1 then "Battery" else [category], type text),
+					CyS = Table.AddColumn(Grp, "in_service_cy", each if ([commissioning_date] = null or [commissioning_date] <= SnapshotDate) and ([retirement_date] = null or [retirement_date] > SnapshotDate) then 1 else 0, Int64.Type),
+					PyS = Table.AddColumn(CyS, "in_service_py", each if ([commissioning_date] = null or [commissioning_date] <= Date.AddYears(SnapshotDate, -1)) and ([retirement_date] = null or [retirement_date] > Date.AddYears(SnapshotDate, -1)) then 1 else 0, Int64.Type),
+					Eol = Table.AddColumn(PyS, "end_of_life_date", each if [commissioning_date] = null then null else Date.AddYears([commissioning_date], [design_life_years]), type date),
+					EolSt = Table.AddColumn(Eol, "eol_status", each if [in_service_cy] = 0 then "Retired" else if [end_of_life_date] = null then "No date" else if [end_of_life_date] <= SnapshotDate then "Past design life" else if [end_of_life_date] <= Date.AddMonths(SnapshotDate, 24) then "Due within 24 months" else "OK", type text),
+					HasDate = Table.AddColumn(EolSt, "has_commissioning_date", each if [commissioning_date] = null then 0 else 1, Int64.Type),
+					SerCnt = Table.Group(Typed, {"serial_number"}, {{"serial_n", each Table.RowCount(_), Int64.Type}}),
+					SerJ = Table.NestedJoin(HasDate, {"serial_number"}, SerCnt, {"serial_number"}, "sn", JoinKind.LeftOuter),
+					SerE = Table.ExpandTableColumn(SerJ, "sn", {"serial_n"}),
+					SerD = Table.AddColumn(SerE, "serial_duplicate", each if [serial_number] <> null and [serial_n] <> null and [serial_n] > 1 then 1 else 0, Int64.Type),
+					Cleaned = Table.RemoveColumns(SerD, {"model_key", "serial_n"}),
+					BType = Table.AddColumn(Cleaned, "battery_type", each if [is_battery] = 1 then [category] else "Not a battery", type text),
+					Final = Table.RemoveColumns(BType, {"site_id", "opco_id", "purchase_cost_usd", "replaces_asset_id", "operating_hours"})
+					in
+					    Final
+
+	annotation PBI_ResultType = Table

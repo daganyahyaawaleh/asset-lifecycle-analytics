@@ -1,0 +1,20 @@
+table Snapshot
+	lineageTag: 99cdae97-1105-54e5-b4a1-9b414eaaa59d
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 24547887-d1ba-5a9c-88ad-4f3785eb1cae
+		summarizeBy: none
+		sourceColumn: snapshot_date
+		annotation SummarizationSetBy = Automatic
+
+	partition Snapshot = m
+		mode: import
+		source =
+					let
+					Source = #table(type table [snapshot_date = date], {{SnapshotDate}})
+					in
+					    Source
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+	annotation PBI_QueryOrder = ["DataFolder", "SnapshotDate", "Dim_OpCo", "Dim_Site", "Dim_Asset", "Dim_Date", "Dim_CostReference", "Fact_AssetRegister", "Fact_BatteryTest", "Fact_Failure", "Fact_Intervention", "Fact_AssetChange", "Fact_Capex", "Fact_BatteryRisk", "Snapshot", "CostLine", "Metrics"]
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Dim_OpCo
+ref table Dim_Site
+ref table Dim_Asset
+ref table Dim_Date
+ref table Dim_CostReference
+ref table Fact_AssetRegister
+ref table Fact_BatteryTest
+ref table Fact_Failure
+ref table Fact_Intervention
+ref table Fact_AssetChange
+ref table Fact_Capex
+ref table Fact_BatteryRisk
+ref table Snapshot
+ref table CostLine
+ref table Metrics
+
+ref expression DataFolder
+ref expression SnapshotDate

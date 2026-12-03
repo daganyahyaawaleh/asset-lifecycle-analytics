@@ -1,0 +1,160 @@
+table Fact_Failure
+	lineageTag: 65e422a0-dad8-50e8-9857-b0f4d81e746a
+
+	column failure_id
+		dataType: string
+		isHidden
+		lineageTag: 69135432-6166-55c3-bd42-df30a694d1b1
+		summarizeBy: none
+		sourceColumn: failure_id
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		isHidden
+		lineageTag: aca16353-5409-58d5-851c-8b85d588b1ac
+		summarizeBy: none
+		sourceColumn: site_id
+		annotation SummarizationSetBy = Automatic
+
+	column opco_id
+		dataType: string
+		isHidden
+		lineageTag: 743ef005-e3ea-5463-a623-0ee1eb253dba
+		summarizeBy: none
+		sourceColumn: opco_id
+		annotation SummarizationSetBy = Automatic
+
+	column asset_id
+		dataType: string
+		isHidden
+		lineageTag: cf9b6ef6-8137-5d71-bc36-9ddb41ff2d42
+		summarizeBy: none
+		sourceColumn: asset_id
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: cf5e6853-a107-57aa-96a5-fec197cda023
+		summarizeBy: none
+		sourceColumn: category
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: ea4db72a-17bc-5165-a16f-6a86e9835c8f
+		summarizeBy: none
+		sourceColumn: start_date
+		annotation SummarizationSetBy = Automatic
+
+	column duration_h
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fd5b057c-9712-5314-a06c-7184630b4d09
+		summarizeBy: none
+		sourceColumn: duration_h
+		annotation SummarizationSetBy = Automatic
+
+	column site_downtime_h
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ca8a5474-38af-5009-85d7-4a176fa6546f
+		summarizeBy: none
+		sourceColumn: site_downtime_h
+		annotation SummarizationSetBy = Automatic
+
+	column cause
+		dataType: string
+		lineageTag: e42f93c5-76f6-5e55-bca8-be9a02f56fed
+		summarizeBy: none
+		sourceColumn: cause
+		annotation SummarizationSetBy = Automatic
+
+	column sla_penalty_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3cf8ee85-c3ed-5b99-bdca-7b5fc30be4da
+		summarizeBy: none
+		sourceColumn: sla_penalty_usd
+		annotation SummarizationSetBy = Automatic
+
+	column emergency_cost_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 03d364f6-c43e-5d43-8baf-81d864823d34
+		summarizeBy: none
+		sourceColumn: emergency_cost_usd
+		annotation SummarizationSetBy = Automatic
+
+	column intervention_id
+		dataType: string
+		isHidden
+		lineageTag: 2fba0631-bb00-5a0f-bfba-a614d2cf9ceb
+		summarizeBy: none
+		sourceColumn: intervention_id
+		annotation SummarizationSetBy = Automatic
+
+	column intervention_cost_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b1bf37b0-b79f-5834-b167-e79f03f7ff2b
+		summarizeBy: none
+		sourceColumn: intervention_cost_usd
+		annotation SummarizationSetBy = Automatic
+
+	column start_day
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 225aa0e4-1ab2-5923-9aa3-7fad03916eb2
+		summarizeBy: none
+		sourceColumn: start_day
+		annotation SummarizationSetBy = Automatic
+
+	column total_cost_usd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e5ff9947-68d1-57f9-be51-cbdbb39e8f67
+		summarizeBy: none
+		sourceColumn: total_cost_usd
+		annotation SummarizationSetBy = Automatic
+
+	column in_cy
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 0b65516a-4c11-5ba6-9292-b5e6e7b003df
+		summarizeBy: none
+		sourceColumn: in_cy
+		annotation SummarizationSetBy = Automatic
+
+	column in_py
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 45d03777-a38b-54ec-ad25-f9d15ab2ffdc
+		summarizeBy: none
+		sourceColumn: in_py
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Failure = m
+		mode: import
+		source =
+					let
+					Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\failures.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+					Typed = Table.TransformColumnTypes(Blanks, {{"start_date", type datetime}, {"duration_h", type number}, {"site_downtime_h", type number}, {"sla_penalty_usd", type number}, {"emergency_cost_usd", type number}}, "en-US"),
+					IntSrc = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, "\") & "\interventions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					IntProm = Table.PromoteHeaders(IntSrc, [PromoteAllScalars=true]),
+					IntCost = Table.TransformColumnTypes(Table.SelectColumns(IntProm, {"intervention_id", "cost_usd"}), {{"cost_usd", type number}}, "en-US"),
+					Joined = Table.NestedJoin(Typed, {"intervention_id"}, IntCost, {"intervention_id"}, "ic", JoinKind.LeftOuter),
+					Expanded = Table.ExpandTableColumn(Joined, "ic", {"cost_usd"}, {"intervention_cost_usd"}),
+					Day = Table.AddColumn(Expanded, "start_day", each Date.From([start_date]), type date),
+					Total = Table.AddColumn(Day, "total_cost_usd", each [sla_penalty_usd] + [emergency_cost_usd] + (if [intervention_cost_usd] = null then 0 else [intervention_cost_usd]), type number),
+					InCy = Table.AddColumn(Total, "in_cy", each if [start_day] >= Date.AddDays(Date.AddYears(SnapshotDate, -1), 1) and [start_day] <= SnapshotDate then 1 else 0, Int64.Type),
+					Final = Table.AddColumn(InCy, "in_py", each if [start_day] >= Date.AddDays(Date.AddYears(SnapshotDate, -2), 1) and [start_day] <= Date.AddYears(SnapshotDate, -1) then 1 else 0, Int64.Type)
+					in
+					    Final
+
+	annotation PBI_ResultType = Table

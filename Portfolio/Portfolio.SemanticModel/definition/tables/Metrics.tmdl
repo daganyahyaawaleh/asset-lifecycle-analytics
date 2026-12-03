@@ -1,0 +1,1050 @@
+table Metrics
+	lineageTag: 25c677e3-053a-50f1-971f-6846c61c5ca4
+
+	measure 'Snapshot date' = MAX(Snapshot[snapshot_date])
+		formatString: yyyy-MM-dd
+		displayFolder: Core
+		lineageTag: 344487b5-aba4-563e-ac3f-75b56ad30bb7
+
+	measure 'Window start' = EDATE([Snapshot date], -12) + 1
+		formatString: yyyy-MM-dd
+		displayFolder: Core
+		lineageTag: 629ea12c-15bf-5492-8a6c-cc0f34b1aaf4
+
+	measure 'Prior snapshot date' = EDATE([Snapshot date], -12)
+		formatString: yyyy-MM-dd
+		displayFolder: Core
+		lineageTag: 319917f7-d84f-5fff-a162-3b35312a82a5
+
+	measure 'Prior window start' = EDATE([Snapshot date], -24) + 1
+		formatString: yyyy-MM-dd
+		displayFolder: Core
+		lineageTag: 05d514be-44e0-53b1-b6da-8d5851f7faa9
+
+	measure 'Days in window' = DATEDIFF([Window start], [Snapshot date], DAY) + 1
+		formatString: 0
+		displayFolder: Core
+		lineageTag: ddc109c7-99b3-54f5-a782-7599caa8a1ee
+
+	measure 'Days in prior window' = DATEDIFF([Prior window start], [Prior snapshot date], DAY) + 1
+		formatString: 0
+		displayFolder: Core
+		lineageTag: 64393b59-bb30-52c5-977a-da046c2e5558
+
+	measure 'Sites in scope' = CALCULATE(DISTINCTCOUNT(Dim_Site[site_id]), TREATAS(VALUES(Dim_OpCo[opco_id]), Dim_Site[opco_id]))
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: babb557b-37b6-52ff-92e6-2ba4b12267a6
+
+	measure 'Failure count' = CALCULATE(COUNTROWS(Fact_Failure), Fact_Failure[in_cy] = 1)
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 97da7075-8939-5500-a31c-3b1782ca3c0d
+
+	measure 'Failure count PY' = CALCULATE(COUNTROWS(Fact_Failure), Fact_Failure[in_py] = 1)
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 4f88008c-b432-5462-9b49-775fd7cdb95c
+
+	measure 'Failure cost' = CALCULATE(SUM(Fact_Failure[total_cost_usd]), Fact_Failure[in_cy] = 1)
+		formatString: #,0
+		displayFolder: Failures
+		lineageTag: 444297fd-90f8-501a-b78f-01e6df27f0a0
+
+	measure 'Failure cost PY' = CALCULATE(SUM(Fact_Failure[total_cost_usd]), Fact_Failure[in_py] = 1)
+		formatString: #,0
+		displayFolder: Failures
+		lineageTag: 3b2013dc-9b21-5a4f-9d0f-904b711ccd47
+
+	measure 'Failure cost k' = DIVIDE([Failure cost], 1000)
+		formatString: #,0
+		displayFolder: Failures
+		lineageTag: f1d16f98-a25e-5028-af29-14f599b60f66
+
+	measure 'Site downtime h' = CALCULATE(SUM(Fact_Failure[site_downtime_h]), Fact_Failure[in_cy] = 1)
+		formatString: #,0.0
+		displayFolder: Failures
+		lineageTag: 484ba475-c1ab-5633-a1bd-7ffca9139d58
+
+	measure 'Site downtime h PY' = CALCULATE(SUM(Fact_Failure[site_downtime_h]), Fact_Failure[in_py] = 1)
+		formatString: #,0.0
+		displayFolder: Failures
+		lineageTag: 8dcb5a6e-b059-5c2f-9c7c-8d2600c5e5a3
+
+	measure 'Power uptime' = IF([Sites in scope] = 0, BLANK(), 1 - DIVIDE([Site downtime h], [Sites in scope] * [Days in window] * 24))
+		formatString: 0.000%
+		displayFolder: Failures
+		lineageTag: 05e593ef-47cf-5f4d-a040-7ddbb0ec6dca
+
+	measure 'Power uptime PY' = IF([Sites in scope] = 0, BLANK(), 1 - DIVIDE([Site downtime h PY], [Sites in scope] * [Days in prior window] * 24))
+		formatString: 0.000%
+		displayFolder: Failures
+		lineageTag: d0e40208-790d-532b-b4d5-626efbb919b7
+
+	measure 'Downtime min per site per week' = DIVIDE([Site downtime h] * 60, [Sites in scope] * [Days in window] / 7)
+		formatString: 0.0
+		displayFolder: Failures
+		lineageTag: 718e0055-875b-5e62-85d5-d359f63db7ef
+
+	measure 'Failures per month' = ```
+			VAR firstMonth = DATE(YEAR([Snapshot date]), MONTH([Snapshot date]), 1)
+			VAR startMonth = EDATE(firstMonth, -11)
+			VAR thisMonth = MIN(Dim_Date[MonthStart])
+			RETURN
+			IF(thisMonth >= startMonth && thisMonth <= firstMonth, COUNTROWS(Fact_Failure) + 0)
+			```
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: bf1456fd-45c8-5ead-baf6-c963b8a5e544
+
+	measure 'Batteries in service' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[is_battery] = 1, Dim_Asset[in_service_cy] = 1)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: 2879be9c-c1f6-5579-9623-2e82cf3d1766
+
+	measure 'Batteries in service PY' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[is_battery] = 1, Dim_Asset[in_service_py] = 1)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: 67e1d9cf-0879-58dd-a3d8-cb5a733695cd
+
+	measure 'Tested batteries' = CALCULATE(DISTINCTCOUNT(Fact_BatteryTest[asset_id]), Fact_BatteryTest[latest_cy] = 1, Dim_Asset[in_service_cy] = 1)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: d6306af0-291c-5f55-b2f0-2a21394dcff8
+
+	measure 'Tested batteries PY' = CALCULATE(DISTINCTCOUNT(Fact_BatteryTest[asset_id]), Fact_BatteryTest[latest_py] = 1, Dim_Asset[in_service_py] = 1)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: e0b7dd9b-edb6-51ee-a91c-87bd4984d289
+
+	measure 'Not tested batteries' = [Batteries in service] - [Tested batteries]
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: a371948a-6d4a-56e4-9a36-f6d18db50b56
+
+	measure 'Test coverage' = DIVIDE([Tested batteries], [Batteries in service])
+		formatString: 0%
+		displayFolder: Batteries
+		lineageTag: 96ff6cea-87d3-579e-a6bb-fa6f07fab003
+
+	measure 'Avg SoH' = CALCULATE(AVERAGE(Fact_BatteryTest[soh_pct]), Fact_BatteryTest[latest_cy] = 1, Dim_Asset[in_service_cy] = 1) / 100
+		formatString: 0.0%
+		displayFolder: Batteries
+		lineageTag: c0569810-b1ba-5781-b8aa-4a49c081db77
+
+	measure 'Avg SoH PY' = CALCULATE(AVERAGE(Fact_BatteryTest[soh_pct]), Fact_BatteryTest[latest_py] = 1, Dim_Asset[in_service_py] = 1) / 100
+		formatString: 0.0%
+		displayFolder: Batteries
+		lineageTag: 48bc934b-3a6b-5001-ac25-95c50673ce63
+
+	measure 'Below 80' = CALCULATE(DISTINCTCOUNT(Fact_BatteryTest[asset_id]), Fact_BatteryTest[latest_cy] = 1, Dim_Asset[in_service_cy] = 1, Fact_BatteryTest[soh_pct] < 80)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: fcf24497-80ef-54d8-a0a8-2253c25330d7
+
+	measure 'Below 80 PY' = CALCULATE(DISTINCTCOUNT(Fact_BatteryTest[asset_id]), Fact_BatteryTest[latest_py] = 1, Dim_Asset[in_service_py] = 1, Fact_BatteryTest[soh_pct] < 80)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: 285b3624-a838-5f69-9418-437f1c578351
+
+	measure 'Below 70' = CALCULATE(DISTINCTCOUNT(Fact_BatteryTest[asset_id]), Fact_BatteryTest[latest_cy] = 1, Dim_Asset[in_service_cy] = 1, Fact_BatteryTest[soh_pct] < 70)
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: dff0d921-6183-5576-8cd1-c51745a1c59c
+
+	measure 'Below 80 at critical sites' = CALCULATE([Below 80], Dim_Site[criticality] = "A")
+		formatString: #,0
+		displayFolder: Batteries
+		lineageTag: 12d7168c-24c9-5ff8-9db2-2cdfda340e84
+
+	measure 'Share below 80' = DIVIDE([Below 80], [Tested batteries])
+		formatString: 0%
+		displayFolder: Batteries
+		lineageTag: 4d491815-0b28-5c02-a09e-91c00904d23a
+
+	measure 'Share below 70' = DIVIDE([Below 70], [Tested batteries])
+		formatString: 0%
+		displayFolder: Batteries
+		lineageTag: 9b33d1aa-3d28-5d87-a769-78f0fed34d73
+
+	measure 'Assets in service' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[in_service_cy] = 1)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 17ab2db5-7d98-5ebf-90fa-2e2507dde6ab
+
+	measure 'EOL in service' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[in_service_cy] = 1)
+		formatString: #,0
+		displayFolder: End of life
+		lineageTag: 8bc3e822-7708-543f-a4b9-931a278119f4
+
+	measure 'EOL past' = IF(ISEMPTY(Fact_AssetRegister), BLANK(), CALCULATE(COUNTROWS(Fact_AssetRegister) + 0, Dim_Asset[eol_status] = "Past design life"))
+		formatString: #,0
+		displayFolder: End of life
+		lineageTag: 925e19db-54c5-5c31-9e30-d6d5027a52df
+
+	measure 'EOL next 24 months' = IF(ISEMPTY(Fact_AssetRegister), BLANK(), CALCULATE(COUNTROWS(Fact_AssetRegister) + 0, Dim_Asset[eol_status] = "Due within 24 months"))
+		formatString: #,0
+		displayFolder: End of life
+		lineageTag: e363a288-f7f4-520f-9842-7eabcef06708
+
+	measure 'EOL no date' = IF(ISEMPTY(Fact_AssetRegister), BLANK(), CALCULATE(COUNTROWS(Fact_AssetRegister) + 0, Dim_Asset[eol_status] = "No date"))
+		formatString: #,0
+		displayFolder: End of life
+		lineageTag: b0f6a9a0-6d85-5fac-a7d3-15434775066b
+
+	measure 'EOL at risk share' = DIVIDE([EOL past] + [EOL next 24 months], [EOL in service] - [EOL no date])
+		formatString: 0%
+		displayFolder: End of life
+		lineageTag: d1e4da3f-a93c-5592-948c-6df00dec2372
+
+	measure 'EOL bar' = ```
+			VAR dated = [EOL in service] - [EOL no date]
+			VAR p = DIVIDE([EOL past], dated)
+			VAR n = DIVIDE([EOL next 24 months], dated)
+			VAR wp = MIN(240, ROUND(p / 0.5 * 240, 0))
+			VAR wn = MIN(240 - wp, ROUND(n / 0.5 * 240, 0))
+			RETURN
+			IF(ISBLANK([EOL in service]), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='10'>"
+			    & "<rect width='240' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & wp & "' height='10' rx='3' fill='%23E8590C'/>"
+			    & "<rect x='" & wp & "' width='" & wn & "' height='10' fill='%23F4B48A'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: End of life
+		lineageTag: 523c45ae-e81f-537d-b2cb-885255fe8fe0
+
+	measure 'Failures per 100 installed' = ```
+			VAR installed = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[is_battery] = 1)
+			VAR fl = CALCULATE(COUNTROWS(Fact_Failure), Dim_Asset[is_battery] = 1)
+			RETURN
+			IF(installed > 0, DIVIDE(fl, installed) * 100)
+			```
+		formatString: 0.0
+		displayFolder: Models
+		lineageTag: 8d6cd4e7-ddc4-538e-b1e3-10b7ee46fff8
+
+	measure 'Model in service' = ```
+			VAR n = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[is_battery] = 1, Dim_Asset[in_service_cy] = 1)
+			RETURN
+			IF(n > 0, n)
+			```
+		formatString: #,0
+		displayFolder: Models
+		lineageTag: 0fb5ca20-6b2e-5905-bb23-943220cd9e31
+
+	measure 'Model bar' = ```
+			VAR v = [Failures per 100 installed]
+			VAR mx = MAXX(ALLSELECTED(Dim_Asset[model_clean]), [Failures per 100 installed])
+			VAR w = MAX(4, ROUND(DIVIDE(v, mx) * 280, 0))
+			VAR col = IF(v = mx, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(v), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='10'>"
+			    & "<rect width='280' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: Models
+		lineageTag: 6fb5119f-446c-5fdd-b922-0f59231e692a
+
+	measure 'OpCo bar' = ```
+			VAR v = [Share below 80]
+			VAR mx = MAXX(ALLSELECTED(Dim_OpCo[opco_label]), [Share below 80])
+			VAR w = MAX(4, ROUND(DIVIDE(v, mx) * 260, 0))
+			VAR col = IF(v = mx, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(v), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='10'>"
+			    & "<rect width='260' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: OpCo table
+		lineageTag: d6316df7-4a8c-5c42-b981-7b5cd6693b46
+
+	measure 'Tile uptime value' = FORMAT([Power uptime], "0.000%", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: ffd0a852-2838-5a6d-964c-8614b797ccd3
+
+	measure 'Tile uptime delta' = ```
+			VAR d = ([Power uptime] - [Power uptime PY]) * 100
+			RETURN
+			IF(ISBLANK([Power uptime]) || ISBLANK([Power uptime PY]), BLANK(),
+			    IF(d >= 0, "▲ ", "▼ ") & FORMAT(ABS(d), "0.000", "en-US") & " pt vs last year")
+			```
+		displayFolder: Page 1 text
+		lineageTag: 98ccf00d-9dee-5a82-ab9f-c36527559f94
+
+	measure 'Tile uptime color' = IF([Power uptime] >= [Power uptime PY], "#0F766E", "#B83F00")
+		displayFolder: Page 1 text
+		lineageTag: f1502082-ec4b-57d7-a6ba-0b206a855d94
+
+	measure 'Tile uptime note' = FORMAT([Downtime min per site per week], "0.0", "en-US") & " min / site / week"
+		displayFolder: Page 1 text
+		lineageTag: 16758e2e-9c44-504b-8784-39fd0513f18b
+
+	measure 'Tile SoH value' = FORMAT([Avg SoH], "0.0%", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 08eb4fd8-51f5-52ed-a65d-b4ce818f162a
+
+	measure 'Tile SoH delta' = ```
+			VAR d = ([Avg SoH] - [Avg SoH PY]) * 100
+			RETURN
+			IF(ISBLANK([Avg SoH]) || ISBLANK([Avg SoH PY]), BLANK(),
+			    IF(d >= 0, "▲ ", "▼ ") & FORMAT(ABS(d), "0.00", "en-US") & " pt vs last year")
+			```
+		displayFolder: Page 1 text
+		lineageTag: ea5a987c-f8a9-51bb-9c69-6f3913a7c131
+
+	measure 'Tile SoH color' = IF([Avg SoH] >= [Avg SoH PY], "#0F766E", "#B83F00")
+		displayFolder: Page 1 text
+		lineageTag: 14a5ef06-3fa0-5d46-b5c4-c14c4fca4d46
+
+	measure 'Tile SoH note' = "Coverage " & FORMAT([Test coverage], "0%", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 9a2adf7d-3972-5d0b-910e-085db471ba2a
+
+	measure 'Tile below 80 value' = FORMAT([Below 80], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 8154c961-8610-531d-b897-0ba075721442
+
+	measure 'Tile below 80 delta' = ```
+			VAR d = [Below 80] - [Below 80 PY]
+			RETURN
+			IF(ISBLANK([Below 80]) || ISBLANK([Below 80 PY]), BLANK(),
+			    IF(d > 0, "▲ ", "▼ ") & FORMAT(ABS(d), "#,0", "en-US") & " vs last year")
+			```
+		displayFolder: Page 1 text
+		lineageTag: 2151e152-3132-5396-909b-aa7e5a90396f
+
+	measure 'Tile below 80 color' = IF([Below 80] <= [Below 80 PY], "#0F766E", "#B83F00")
+		displayFolder: Page 1 text
+		lineageTag: f36ac232-2f60-58bc-8d49-472d5a0ce690
+
+	measure 'Tile below 80 note' = "At critical sites: " & FORMAT([Below 80 at critical sites], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 754c8350-6333-5aec-8cec-1ced24a604ee
+
+	measure 'Tile failures value' = FORMAT([Failure count], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: ce569255-ab45-5b51-a654-46ca07a53cd0
+
+	measure 'Tile failures delta' = ```
+			VAR d = [Failure count] - [Failure count PY]
+			RETURN
+			IF(ISBLANK([Failure count]) || ISBLANK([Failure count PY]), BLANK(),
+			    IF(d > 0, "▲ ", "▼ ") & FORMAT(ABS(d), "#,0", "en-US") & " vs last year")
+			```
+		displayFolder: Page 1 text
+		lineageTag: 623a92c3-dc24-54d1-83f8-1558b25621f4
+
+	measure 'Tile failures color' = IF([Failure count] <= [Failure count PY], "#0F766E", "#B83F00")
+		displayFolder: Page 1 text
+		lineageTag: 907efae5-7c70-58ee-ae80-3a6dd893d0b8
+
+	measure 'Tile failures note' = "Last year " & FORMAT([Failure count PY], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: f31be88f-4ff9-5fd3-b7d0-7abb2894a15b
+
+	measure 'Tile cost value' = "$" & FORMAT([Failure cost] / 1000, "#,0", "en-US") & "k"
+		displayFolder: Page 1 text
+		lineageTag: 194e05f4-44fc-5857-976e-2dabecab25ed
+
+	measure 'Tile cost delta' = ```
+			VAR d = DIVIDE([Failure cost] - [Failure cost PY], [Failure cost PY])
+			RETURN
+			IF(ISBLANK(d), BLANK(),
+			    IF(d > 0, "▲ ", "▼ ") & FORMAT(ABS(d), "0%", "en-US") & " vs last year")
+			```
+		displayFolder: Page 1 text
+		lineageTag: 6fefd4be-49c9-57ed-8580-f98192be7acb
+
+	measure 'Tile cost color' = IF([Failure cost] <= [Failure cost PY], "#0F766E", "#B83F00")
+		displayFolder: Page 1 text
+		lineageTag: d7d6f0a0-de60-5e3f-b843-746ce91509d2
+
+	measure 'Tile cost note' = "Last year $" & FORMAT([Failure cost PY] / 1000, "#,0", "en-US") & "k"
+		displayFolder: Page 1 text
+		lineageTag: bc6afd97-e793-5a48-a525-ffa489c0401f
+
+	measure 'Narrative line 1' = ```
+			IF(ISBLANK([Below 80]), BLANK(),
+			    FORMAT([Below 80], "#,0", "en-US") & " tested batteries are below 80% capacity, or "
+			    & FORMAT([Share below 80], "0%", "en-US") & " of those tested, and "
+			    & FORMAT([Below 70], "#,0", "en-US") & " are below 70%.")
+			```
+		displayFolder: Page 1 text
+		lineageTag: 736bc5d2-688a-598c-b680-9aedce8d9235
+
+	measure 'Narrative line 2' = ```
+			VAR t = FILTER(ADDCOLUMNS(ALLSELECTED(Dim_OpCo[opco_short]), "@s", [Share below 80]), NOT ISBLANK([@s]))
+			VAR best = TOPN(1, t, [@s], DESC, Dim_OpCo[opco_short], ASC)
+			VAR nm = MAXX(best, Dim_OpCo[opco_short])
+			VAR sh = MAXX(best, [@s])
+			RETURN
+			IF(ISBLANK(nm), BLANK(),
+			    "The most exposed OpCo is " & nm & ", with " & FORMAT(sh, "0%", "en-US") & " of its tested batteries below 80%.")
+			```
+		displayFolder: Page 1 text
+		lineageTag: e69a2074-5dfa-5e0b-8133-f275bd3e2950
+
+	measure 'Encart assets' = FORMAT([Assets in service], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 8549c1fd-7da6-5f54-9889-75ed6d01be50
+
+	measure 'Encart coverage' = FORMAT([Test coverage], "0%", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 3f464b95-9853-5a0a-85c5-70b7a1411b54
+
+	measure 'Encart not tested' = FORMAT([Not tested batteries], "#,0", "en-US")
+		displayFolder: Page 1 text
+		lineageTag: 36784771-ff37-5a69-ad8d-a7050181ec29
+
+	measure 'Priority batteries' = CALCULATE(COUNTROWS(Fact_BatteryRisk), Fact_BatteryRisk[priority_flag] = 1)
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 7112623d-f262-5374-b64d-144026b627f5
+
+	measure 'Priority cost' = CALCULATE(SUM(Fact_BatteryRisk[replacement_cost_usd]), Fact_BatteryRisk[priority_flag] = 1)
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 1ce4712d-0baf-5ce7-87f5-a2e8e2f36d85
+
+	measure 'Priority at critical sites' = CALCULATE(COUNTROWS(Fact_BatteryRisk), Fact_BatteryRisk[priority_flag] = 1, Dim_Site[criticality] = "A")
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 63ecd0ec-8d70-5f1f-abbc-0ff19f86d2a0
+
+	measure 'Risk tested batteries' = COUNTROWS(Fact_BatteryRisk)
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: d8e91df2-017e-56dc-95d5-555dbdcb801b
+
+	measure 'Capex budget' = ```
+			VAR yr = YEAR([Snapshot date])
+			RETURN
+			CALCULATE(SUM(Fact_Capex[budget_usd]), Fact_Capex[year] = yr)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: c4a95d20-5485-52e7-99c5-9cb952be2820
+
+	measure 'Capex spend' = ```
+			VAR yr = YEAR([Snapshot date])
+			RETURN
+			CALCULATE(SUM(Fact_Capex[spend_usd]), Fact_Capex[year] = yr)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 934f0008-f662-5608-8162-d82817161310
+
+	measure 'Capex budget k' = DIVIDE([Capex budget], 1000)
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: aa4f451d-184e-5f4e-bace-9d0ab7ccb006
+
+	measure 'Capex spend k' = DIVIDE([Capex spend], 1000)
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: df43e1c0-e3d0-5352-9cb0-b3cbbcb99a07
+
+	measure 'Capex used' = DIVIDE([Capex spend], [Capex budget])
+		formatString: 0%
+		displayFolder: Page 2
+		lineageTag: d9557f7c-e8e9-5e06-a617-bb37442b1fe5
+
+	measure 'Capex bar' = ```
+			VAR u = [Capex used]
+			VAR w = ROUND(MIN(u, 2) / 2 * 260, 0)
+			VAR col = IF(u > 1, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(u), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='10'>"
+			    & "<rect width='260' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/>"
+			    & "<rect x='129' width='2' height='10' fill='%2310201D'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: Page 2
+		lineageTag: 5ffe0d3b-09cf-5625-8e3b-f856f6954aa4
+
+	measure 'Planned replacements' = ```
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_Intervention), Fact_Intervention[intervention_type] = "Planned replacement", YEAR(Fact_Intervention[date]) = YEAR(sd), Fact_Intervention[date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 6f769dc1-f257-5a21-9b8e-53dab68407ac
+
+	measure 'Reactive replacements' = ```
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_Intervention), Fact_Intervention[intervention_type] = "Replacement after failure", YEAR(Fact_Intervention[date]) = YEAR(sd), Fact_Intervention[date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 6665c37f-7b61-583f-9893-e51d6dd470b6
+
+	measure 'Planned replacements PY' = ```
+			VAR sd = EDATE([Snapshot date], -12)
+			RETURN
+			CALCULATE(COUNTROWS(Fact_Intervention), Fact_Intervention[intervention_type] = "Planned replacement", YEAR(Fact_Intervention[date]) = YEAR(sd), Fact_Intervention[date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 82d5a7a8-4334-5ce6-98dd-96516b8f4ddc
+
+	measure 'Reactive replacements PY' = ```
+			VAR sd = EDATE([Snapshot date], -12)
+			RETURN
+			CALCULATE(COUNTROWS(Fact_Intervention), Fact_Intervention[intervention_type] = "Replacement after failure", YEAR(Fact_Intervention[date]) = YEAR(sd), Fact_Intervention[date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: b32fa6c9-d6b7-5801-9ad5-82c4f8869b83
+
+	measure 'Planned share' = DIVIDE([Planned replacements], [Planned replacements] + [Reactive replacements])
+		formatString: 0%
+		displayFolder: Page 2
+		lineageTag: 29db62a9-7460-52fa-8143-e8ed36860873
+
+	measure 'Planned share PY' = DIVIDE([Planned replacements PY], [Planned replacements PY] + [Reactive replacements PY])
+		formatString: 0%
+		displayFolder: Page 2
+		lineageTag: 47885e8d-5dd8-55dc-8b02-1ba98fc26653
+
+	measure 'Planned cost each' = AVERAGEX(FILTER(Fact_Intervention, Fact_Intervention[intervention_type] = "Planned replacement"), Fact_Intervention[cost_usd])
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: d4d9a326-6d70-51e7-bf2a-37e86b53ccc3
+
+	measure 'Reactive replacement each' = AVERAGEX(FILTER(Fact_Intervention, Fact_Intervention[intervention_type] = "Replacement after failure"), Fact_Intervention[cost_usd])
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: bbaf4516-6b9f-592b-9f25-8a21939afb8b
+
+	measure 'Reactive SLA each' = AVERAGEX(FILTER(Fact_Intervention, Fact_Intervention[intervention_type] = "Replacement after failure"), LOOKUPVALUE(Fact_Failure[sla_penalty_usd], Fact_Failure[failure_id], Fact_Intervention[failure_id]))
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 3b6c2df3-69ca-59de-8a75-d13f34a7ca4b
+
+	measure 'Reactive emergency each' = AVERAGEX(FILTER(Fact_Intervention, Fact_Intervention[intervention_type] = "Replacement after failure"), LOOKUPVALUE(Fact_Failure[emergency_cost_usd], Fact_Failure[failure_id], Fact_Intervention[failure_id]))
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: a4af16a1-3ee8-5e91-8839-2164f44f3fed
+
+	measure 'Reactive cost each' = [Reactive replacement each] + [Reactive SLA each] + [Reactive emergency each]
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: bade4c47-5cb6-516d-9889-e6d8e9dbf7d3
+
+	measure 'Planned line' = ```
+			SWITCH(SELECTEDVALUE(CostLine[line]),
+			    "Replacement", [Planned cost each],
+			    "SLA penalty", 0,
+			    "Emergency call-out", 0,
+			    "Total", [Planned cost each])
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: f0ffc08c-052b-5975-b3a8-423639b27e42
+
+	measure 'Reactive line' = ```
+			SWITCH(SELECTEDVALUE(CostLine[line]),
+			    "Replacement", [Reactive replacement each],
+			    "SLA penalty", [Reactive SLA each],
+			    "Emergency call-out", [Reactive emergency each],
+			    "Total", [Reactive cost each])
+			```
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 62777570-bd67-5368-82b6-5f2135509cb9
+
+	measure 'Extra line' = [Reactive line] - [Planned line]
+		formatString: +#,0;-#,0;0
+		displayFolder: Page 2
+		lineageTag: 378ea185-2ac3-5fbb-b0c6-c3123ab759a8
+
+	measure 'Top rank' = IF(HASONEVALUE(Fact_BatteryRisk[asset_id]), RANKX(ALLSELECTED(Fact_BatteryRisk), Fact_BatteryRisk[risk_rank_key], MAX(Fact_BatteryRisk[risk_rank_key]), DESC, DENSE))
+		formatString: 0
+		isHidden
+		displayFolder: Page 2
+		lineageTag: ffeac101-08e1-5a9c-9f74-48e25993cc8f
+
+	measure 'Top score' = IF([Top rank] <= 8, MAX(Fact_BatteryRisk[risk_score]))
+		formatString: 0.0
+		displayFolder: Page 2
+		lineageTag: 2e8bf1bb-3dac-5bab-be6c-78de2e3e0bbd
+
+	measure 'Top age' = IF([Top rank] <= 8, MAX(Fact_BatteryRisk[age_years]))
+		formatString: 0.0
+		displayFolder: Page 2
+		lineageTag: 1b208d83-cbba-5ee1-be2e-843511184ea1
+
+	measure 'Top SoH' = IF([Top rank] <= 8, MAX(Fact_BatteryRisk[soh_pct]) / 100)
+		formatString: 0.0%
+		displayFolder: Page 2
+		lineageTag: 656eec7a-d70a-55f1-b021-0b7a7dbfe0f8
+
+	measure 'Top autonomy' = IF([Top rank] <= 8, MAX(Fact_BatteryRisk[backup_h]))
+		formatString: 0.0
+		displayFolder: Page 2
+		lineageTag: 147e78c4-d4a3-5cc4-9105-79abe01fd830
+
+	measure 'Top cost' = IF([Top rank] <= 8, MAX(Fact_BatteryRisk[replacement_cost_usd]))
+		formatString: "$"#,0
+		displayFolder: Page 2
+		lineageTag: b0384139-0e01-5eaf-9751-9f2f3f68fbd1
+
+	measure 'Top score bar' = ```
+			VAR s = [Top score]
+			VAR w = ROUND(s / 100 * 200, 0)
+			VAR col = IF(s >= 80, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(s), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='10'>"
+			    & "<rect width='200' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: Page 2
+		lineageTag: 64fe1329-7ae0-5512-a88d-658902aaa404
+
+	measure 'Band count healthy' = IF(MIN(Fact_BatteryRisk[soh_band_order]) >= 4, COUNTROWS(Fact_BatteryRisk))
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: b86504be-8f4c-5eeb-8cd9-187d89f3a0d8
+
+	measure 'Band count at risk' = IF(MIN(Fact_BatteryRisk[soh_band_order]) <= 3, COUNTROWS(Fact_BatteryRisk))
+		formatString: #,0
+		displayFolder: Page 2
+		lineageTag: 662f0b79-2f46-5fd7-a918-c741ea867330
+
+	measure 'Cap tile pri value' = FORMAT([Priority batteries], "#,0", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: f25bd7cf-0c1f-510a-b099-c2dfa6d28ae6
+
+	measure 'Cap tile pri delta' = FORMAT(DIVIDE([Priority batteries], [Risk tested batteries]), "0%", "en-US") & " of tested batteries"
+		displayFolder: Page 2 text
+		lineageTag: 3d22441f-b0ff-5f38-aab5-744203776850
+
+	measure 'Cap tile pri color' = "#B83F00"
+		displayFolder: Page 2 text
+		lineageTag: 9af9de6d-2887-5dda-932f-b7a0801ea3f3
+
+	measure 'Cap tile pri note' = "Score 60 or more"
+		displayFolder: Page 2 text
+		lineageTag: ec590725-22f2-58c4-aba4-dd492eeed18f
+
+	measure 'Cap tile need value' = "$" & FORMAT([Priority cost] / 1000, "#,0", "en-US") & "k"
+		displayFolder: Page 2 text
+		lineageTag: 14d8d010-bff3-5038-a460-ba8ca8c54ec4
+
+	measure 'Cap tile need delta' = FORMAT(DIVIDE([Priority cost], [Capex budget]), "0%", "en-US") & " of the " & YEAR([Snapshot date]) & " budget"
+		displayFolder: Page 2 text
+		lineageTag: 7e254626-3087-590d-8e60-a7a3b4a06ae1
+
+	measure 'Cap tile need color' = "#B83F00"
+		displayFolder: Page 2 text
+		lineageTag: f9219fa4-d546-57b1-9fb1-7141e904b990
+
+	measure 'Cap tile need note' = "Average $" & FORMAT(DIVIDE([Priority cost], [Priority batteries]) / 1000, "0.0", "en-US") & "k per battery"
+		displayFolder: Page 2 text
+		lineageTag: 81baab30-208f-523c-b2a7-e96eb167c347
+
+	measure 'Cap tile used value' = FORMAT([Capex used], "0%", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: 72c36f77-2645-553d-8353-fc0f1b837356
+
+	measure 'Cap tile used delta' = ```
+			VAR d = [Capex spend] - [Capex budget]
+			RETURN
+			IF(ISBLANK([Capex budget]), BLANK(),
+			    IF(d > 0, "▲ $", "▼ $") & FORMAT(ABS(d) / 1000, "#,0", "en-US") & IF(d > 0, "k over budget", "k under budget"))
+			```
+		displayFolder: Page 2 text
+		lineageTag: 4aab63c0-8549-5513-92cb-1472051c0d13
+
+	measure 'Cap tile used color' = IF([Capex used] > 1, "#B83F00", "#0F766E")
+		displayFolder: Page 2 text
+		lineageTag: 7831f8c4-2d1b-545f-bea0-b0f538ae27ed
+
+	measure 'Cap tile used note' = "Budget $" & FORMAT([Capex budget] / 1000, "#,0", "en-US") & "k"
+		displayFolder: Page 2 text
+		lineageTag: 25144cac-5f1f-5e7b-a5be-131939885282
+
+	measure 'Cap tile plan value' = FORMAT([Planned share], "0%", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: abe334e2-69a0-5907-879d-d3e37d5082af
+
+	measure 'Cap tile plan delta' = ```
+			VAR d = ([Planned share] - [Planned share PY]) * 100
+			RETURN
+			IF(ISBLANK([Planned share]) || ISBLANK([Planned share PY]), BLANK(),
+			    IF(d >= 0, "▲ ", "▼ ") & FORMAT(ABS(d), "0", "en-US") & " pt vs last year")
+			```
+		displayFolder: Page 2 text
+		lineageTag: 93b0b0db-944e-53f7-b01f-af7992d9f92e
+
+	measure 'Cap tile plan color' = IF([Planned share] >= [Planned share PY], "#0F766E", "#B83F00")
+		displayFolder: Page 2 text
+		lineageTag: c4717e93-a9ba-50ab-a933-73ea73917f3e
+
+	measure 'Cap tile plan note' = FORMAT([Planned replacements], "#,0", "en-US") & " planned, " & FORMAT([Reactive replacements], "#,0", "en-US") & " after failure"
+		displayFolder: Page 2 text
+		lineageTag: 97cffc74-6375-5b5e-8914-bba83596e635
+
+	measure 'Cap tile wait value' = "+" & FORMAT(DIVIDE([Reactive cost each], [Planned cost each]) - 1, "0%", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: 1639dafb-7cd6-5b0f-ae8e-99ab89aeb19a
+
+	measure 'Cap tile wait delta' = "Reactive $" & FORMAT([Reactive cost each] / 1000, "0.0", "en-US") & "k each"
+		displayFolder: Page 2 text
+		lineageTag: 6cd9b935-707b-5ecc-9c64-ab1000032abf
+
+	measure 'Cap tile wait color' = "#B83F00"
+		displayFolder: Page 2 text
+		lineageTag: 62e38ef9-8367-50ce-8c81-5aee3671ccfc
+
+	measure 'Cap tile wait note' = "Planned $" & FORMAT([Planned cost each] / 1000, "0.0", "en-US") & "k each"
+		displayFolder: Page 2 text
+		lineageTag: 9c866c41-5160-59bd-b2d6-3a7634bb4db1
+
+	measure 'Cap narrative 1' = ```
+			IF(ISBLANK([Priority batteries]), BLANK(),
+			    FORMAT([Priority batteries], "#,0", "en-US") & " tested batteries score 60 or more and should be replaced within 12 months, for an estimated $"
+			    & FORMAT([Priority cost] / 1000, "#,0", "en-US") & "k.")
+			```
+		displayFolder: Page 2 text
+		lineageTag: bd4139c8-7d93-53c6-8ec1-b88984b04129
+
+	measure 'Cap narrative 2' = ```
+			IF(ISBLANK([Priority batteries]), BLANK(),
+			    "That is " & FORMAT(DIVIDE([Priority cost], [Capex budget]), "0%", "en-US") & " of the " & YEAR([Snapshot date]) & " CAPEX budget. Waiting for a failure costs "
+			    & FORMAT(DIVIDE([Reactive cost each], [Planned cost each]) - 1, "0%", "en-US") & " more per replacement ($"
+			    & FORMAT([Reactive cost each] / 1000, "0.0", "en-US") & "k against $" & FORMAT([Planned cost each] / 1000, "0.0", "en-US") & "k).")
+			```
+		displayFolder: Page 2 text
+		lineageTag: 2de8602b-e826-5c5c-8e47-1591c94d7106
+
+	measure 'Cap encart tested' = FORMAT([Risk tested batteries], "#,0", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: f573b443-a189-586f-98a5-5f0c8e24f1dd
+
+	measure 'Cap encart priority' = FORMAT([Priority batteries], "#,0", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: 1be223e7-6000-5b4e-bebe-2d8667a9bb15
+
+	measure 'Cap encart critical' = FORMAT([Priority at critical sites], "#,0", "en-US")
+		displayFolder: Page 2 text
+		lineageTag: cb632bde-bab0-5fff-83e5-155dc6ecb67b
+
+	measure 'Chg count' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 74bcc2d8-1c30-5370-995c-9876909db7a5
+
+	measure 'Chg count PY' = ```
+			VAR ws = [Prior window start]
+			VAR sd = [Prior snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd)
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: dcc1e522-cd31-500c-b3e0-b24414aa146c
+
+	measure 'Chg undocumented' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[validation_status] = "Undocumented")
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: a8252d7f-6d9d-5a94-9a3d-d31490ec2831
+
+	measure 'Chg undocumented PY' = ```
+			VAR ws = [Prior window start]
+			VAR sd = [Prior snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[validation_status] = "Undocumented")
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 3f20b1a2-7a5b-5500-b0b5-6df4d99f7673
+
+	measure 'Chg undoc share' = DIVIDE([Chg undocumented], [Chg count])
+		formatString: 0%
+		displayFolder: Page 3
+		lineageTag: 9e95f33f-d10f-5017-859a-40d2f6a20381
+
+	measure 'Chg undoc share PY' = DIVIDE([Chg undocumented PY], [Chg count PY])
+		formatString: 0%
+		displayFolder: Page 3
+		lineageTag: e5870e96-8263-57b4-8521-c0c54cad61b8
+
+	measure 'Chg avg delay' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(AVERAGE(Fact_AssetChange[approval_delay_days]), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd)
+			```
+		formatString: 0.0
+		displayFolder: Page 3
+		lineageTag: f74e6e5e-756a-51b2-882e-3b718a15218f
+
+	measure 'Chg group delay' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(AVERAGE(Fact_AssetChange[approval_delay_days]), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[approval_level_required] = "Group")
+			```
+		formatString: 0.0
+		displayFolder: Page 3
+		lineageTag: 17e002c2-8f59-5e8c-ba0b-c27ab96cb90c
+
+	measure 'Chg opco delay' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(AVERAGE(Fact_AssetChange[approval_delay_days]), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[approval_level_required] = "OpCo")
+			```
+		formatString: 0.0
+		displayFolder: Page 3
+		lineageTag: 33143c63-9834-5e82-b7cb-7a5805f3c70b
+
+	measure 'Chg late' = ```
+			VAR ws = [Window start]
+			VAR sd = [Snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[approval_delay_days] > 14)
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 5cee53fc-f883-544e-92eb-8993d8bab682
+
+	measure 'Chg late PY' = ```
+			VAR ws = [Prior window start]
+			VAR sd = [Prior snapshot date]
+			RETURN
+			CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[change_date] >= ws, Fact_AssetChange[change_date] <= sd, Fact_AssetChange[approval_delay_days] > 14)
+			```
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 1541146c-6bb6-5761-8f66-6ea41a39cf76
+
+	measure 'Approved changes' = ```
+			VAR firstMonth = DATE(YEAR([Snapshot date]), MONTH([Snapshot date]), 1)
+			VAR startMonth = EDATE(firstMonth, -11)
+			VAR thisMonth = MIN(Dim_Date[MonthStart])
+			RETURN
+			IF(thisMonth >= startMonth && thisMonth <= firstMonth, CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[validation_status] = "Approved") + 0)
+			```
+		formatString: 0
+		displayFolder: Page 3
+		lineageTag: c74f976c-ee3a-5d36-a63c-97076ddc5c2a
+
+	measure 'Undocumented changes' = ```
+			VAR firstMonth = DATE(YEAR([Snapshot date]), MONTH([Snapshot date]), 1)
+			VAR startMonth = EDATE(firstMonth, -11)
+			VAR thisMonth = MIN(Dim_Date[MonthStart])
+			RETURN
+			IF(thisMonth >= startMonth && thisMonth <= firstMonth, CALCULATE(COUNTROWS(Fact_AssetChange), Fact_AssetChange[validation_status] = "Undocumented"))
+			```
+		formatString: 0
+		displayFolder: Page 3
+		lineageTag: d98673a6-ef8b-5cff-a9e3-85d3b59129cb
+
+	measure 'Undoc bar' = ```
+			VAR v = [Chg undoc share]
+			VAR mx = MAXX(ALLSELECTED(Dim_OpCo[opco_label]), [Chg undoc share])
+			VAR w = MAX(4, ROUND(DIVIDE(v, mx) * 260, 0))
+			VAR col = IF(v = mx, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(v), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='10'>"
+			    & "<rect width='260' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: Page 3
+		lineageTag: a71ffe88-a339-54d4-bb99-531dd2c63470
+
+	measure 'No date share' = DIVIDE([EOL no date], [EOL in service])
+		formatString: 0%
+		displayFolder: Page 3
+		lineageTag: 141f8142-15a7-5f5b-ad22-2fc9440f0a88
+
+	measure 'Dated share' = DIVIDE([EOL in service] - [EOL no date], [EOL in service])
+		formatString: 0%
+		displayFolder: Page 3
+		lineageTag: ba7cefa0-c0f8-5291-9b22-44b6382adcf7
+
+	measure 'Dated bar' = ```
+			VAR v = [Dated share]
+			VAR w = ROUND(v * 240, 0)
+			VAR col = IF(v < 0.85, "%23E8590C", "%230F766E")
+			RETURN
+			IF(ISBLANK(v), BLANK(),
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='10'>"
+			    & "<rect width='240' height='10' rx='3' fill='%23E8EEEB'/>"
+			    & "<rect width='" & w & "' height='10' rx='3' fill='" & col & "'/></svg>")
+			```
+		dataCategory: ImageUrl
+		displayFolder: Page 3
+		lineageTag: aa836137-2d25-5b5e-812d-d0d54bfc818c
+
+	measure 'Duplicate serial assets' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[serial_duplicate] = 1)
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 6e9b6e4a-5663-583f-99f2-daef09bc7443
+
+	measure 'Duplicate serials' = CALCULATE(COUNTROWS(SUMMARIZE(Fact_AssetRegister, Dim_Asset[serial_number])), Dim_Asset[serial_duplicate] = 1)
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: a59e1c7d-5072-59b3-8037-4eb81d5c8af7
+
+	measure 'No serial assets' = CALCULATE(COUNTROWS(Fact_AssetRegister), Dim_Asset[serial_number] = BLANK())
+		formatString: #,0
+		displayFolder: Page 3
+		lineageTag: 5164f077-c776-5e37-b811-e94e79ab388c
+
+	measure 'Gov tile reg value' = FORMAT([Dated share], "0%", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: b2068975-9a19-5c98-b548-bc51caf1dab4
+
+	measure 'Gov tile reg delta' = FORMAT([EOL no date], "#,0", "en-US") & " without a date"
+		displayFolder: Page 3 text
+		lineageTag: eb3878f5-d1ea-59a9-87a5-729d3f1ee322
+
+	measure 'Gov tile reg color' = "#B83F00"
+		displayFolder: Page 3 text
+		lineageTag: 158f199f-b59d-542a-9825-c3934192d7b4
+
+	measure 'Gov tile reg note' = "Not in the EOL shares"
+		displayFolder: Page 3 text
+		lineageTag: 4c2254c4-ba4e-5dbd-8cfe-5344239ec824
+
+	measure 'Gov tile dup value' = FORMAT([Duplicate serials], "#,0", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: 8c8970b5-5e8f-579b-8944-c4e60262720c
+
+	measure 'Gov tile dup delta' = FORMAT([Duplicate serial assets], "#,0", "en-US") & " assets affected"
+		displayFolder: Page 3 text
+		lineageTag: 57a79e70-c81c-511c-8050-822cc2deead7
+
+	measure 'Gov tile dup color' = "#B83F00"
+		displayFolder: Page 3 text
+		lineageTag: e29bd8a9-e26d-5218-bb99-ea61a6225c54
+
+	measure 'Gov tile dup note' = FORMAT([No serial assets], "#,0", "en-US") & " assets with no serial"
+		displayFolder: Page 3 text
+		lineageTag: c68c612f-2920-50e8-8fdd-386f8c183cf3
+
+	measure 'Gov tile undoc value' = FORMAT([Chg undoc share], "0%", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: fda39f57-0d18-5847-9934-5338d04c8901
+
+	measure 'Gov tile undoc delta' = ```
+			VAR d = ([Chg undoc share] - [Chg undoc share PY]) * 100
+			RETURN
+			IF(ISBLANK([Chg undoc share]) || ISBLANK([Chg undoc share PY]), BLANK(),
+			    IF(d > 0, "▲ ", "▼ ") & FORMAT(ABS(d), "0", "en-US") & " pt vs last year")
+			```
+		displayFolder: Page 3 text
+		lineageTag: 5e1e6250-c16d-5625-9f2d-8e19ffee774a
+
+	measure 'Gov tile undoc color' = IF([Chg undoc share] <= [Chg undoc share PY], "#0F766E", "#B83F00")
+		displayFolder: Page 3 text
+		lineageTag: f63ee4e3-58ef-53cf-9052-3a70a10d7b4c
+
+	measure 'Gov tile undoc note' = FORMAT([Chg undocumented], "#,0", "en-US") & " of " & FORMAT([Chg count], "#,0", "en-US") & " changes"
+		displayFolder: Page 3 text
+		lineageTag: 76e1d917-d7ed-5227-b9b1-284cd9005ffb
+
+	measure 'Gov tile delay value' = FORMAT([Chg avg delay], "0.0", "en-US") & " days"
+		displayFolder: Page 3 text
+		lineageTag: 4c669eb9-e3bb-5d38-b5e6-382584ecea1e
+
+	measure 'Gov tile delay delta' = "Group level " & FORMAT([Chg group delay], "0.0", "en-US") & " days"
+		displayFolder: Page 3 text
+		lineageTag: bfe464a2-9615-5918-bfeb-a016a4bce4a0
+
+	measure 'Gov tile delay color' = "#B83F00"
+		displayFolder: Page 3 text
+		lineageTag: 0e00804e-bc9d-5ef4-905d-44987bc730d6
+
+	measure 'Gov tile delay note' = "OpCo level " & FORMAT([Chg opco delay], "0.0", "en-US") & " days"
+		displayFolder: Page 3 text
+		lineageTag: 351db6e0-ec12-58bb-8e21-27f9728792b8
+
+	measure 'Gov tile late value' = FORMAT([Chg late], "#,0", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: 80ec0963-5d9f-579c-959b-954394810890
+
+	measure 'Gov tile late delta' = ```
+			VAR d = [Chg late] - [Chg late PY]
+			RETURN
+			IF(ISBLANK([Chg late]) || ISBLANK([Chg late PY]), BLANK(),
+			    IF(d > 0, "▲ ", "▼ ") & FORMAT(ABS(d), "#,0", "en-US") & " vs last year")
+			```
+		displayFolder: Page 3 text
+		lineageTag: 301cac1b-76ce-52a6-ac53-6b75e9accdb1
+
+	measure 'Gov tile late color' = IF([Chg late] <= [Chg late PY], "#0F766E", "#B83F00")
+		displayFolder: Page 3 text
+		lineageTag: 786fd42d-3a72-5fad-8a0e-42455bf7c264
+
+	measure 'Gov tile late note' = "Target: 14 days"
+		displayFolder: Page 3 text
+		lineageTag: fc3d4296-9147-559f-8db2-47b178fa2d1f
+
+	measure 'Gov narrative 1' = ```
+			IF(ISBLANK([Chg count]), BLANK(),
+			    FORMAT([Chg undocumented], "#,0", "en-US") & " of " & FORMAT([Chg count], "#,0", "en-US") & " asset changes in the last 12 months have no approval record, and "
+			    & FORMAT([Chg late], "#,0", "en-US") & " approvals took more than 14 days.")
+			```
+		displayFolder: Page 3 text
+		lineageTag: 09184aa2-fde7-583c-854b-20ac8385db33
+
+	measure 'Gov narrative 2' = ```
+			FORMAT([EOL no date], "#,0", "en-US") & " in-service assets have no commissioning date, and " & FORMAT([Duplicate serials], "#,0", "en-US")
+			    & " serial numbers are shared by " & FORMAT([Duplicate serial assets], "#,0", "en-US") & " assets."
+			```
+		displayFolder: Page 3 text
+		lineageTag: ee65cbd0-f738-5e96-bd7e-de53a0999ab8
+
+	measure 'Gov encart ins' = FORMAT([Assets in service], "#,0", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: 5145ea70-ec32-561a-addb-3d7608ba88c7
+
+	measure 'Gov encart chg' = FORMAT([Chg count], "#,0", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: 10df95e8-71f6-5a4b-ab71-329b25564241
+
+	measure 'Gov encart und' = FORMAT([Chg undocumented], "#,0", "en-US")
+		displayFolder: Page 3 text
+		lineageTag: c071907c-0d04-52f2-9ad4-3fab3fc73a03
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: bccd7b26-4905-5427-b0fb-e8227182266c
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition Metrics = m
+		mode: import
+		source =
+					let
+					    Source = #table(type table [Value = Int64.Type], {{1}})
+					in
+					    Source
